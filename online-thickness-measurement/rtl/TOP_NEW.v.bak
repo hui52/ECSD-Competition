@@ -1,0 +1,130 @@
+`timescale 1ns / 1ps
+/*
+*@author:Roxy
+*@company:JNU
+*@date:2025.5.28
+*@function:手持仪顶层文件
+*/
+module TOP_NEW(
+	input                   sys_clk,              
+	
+	output		[7:0]			dac_data,
+	output						dac_clk,
+	output						dac_sleep,
+	
+	input 	   [11:0]		adc_data,
+	output						adc_clk_p,
+	output						adc_clk_n,
+	output						adc_oe,
+	output						adc_shdn,
+	
+	input							uart_rxd,
+	output						uart_txd
+);
+
+parameter 		CLK_FREQ = 50000000;		
+parameter 		BAUD_RATE = 115200;
+parameter		DATA_WIDTH = 8;
+parameter		STOP_WIDTH = 1;
+parameter		CHACK_TYPE = 0;
+    
+wire        			reset;	
+wire						clk_125m;
+wire						clk_150m;
+wire						clk_150m_45;
+
+wire		[11:0]		interval;	
+wire						total_ena;
+wire               	done;
+wire    	[11:0]      data_process;
+
+
+wire   	[11:0]      adc_data_1;
+
+assign adc_data_1 = adc_data + 'd2047;
+assign data_process = done ? 'h803 : adc_data_1;
+
+clock_and_reset clock_and_reset 
+(
+	.clkin_50m 			(sys_clk), 
+	.clkout_50M			(clk), 
+	.reset     			(reset)
+);
+
+clock clock_inst
+(
+	.inclk0  		  (clk),
+	.c0		        (clk_125m),
+	.c1		     	  (clk_150m_45),
+	.c2		        (clk_150m)
+);
+
+peak_new	peak_new_inst
+(
+	.clk							(clk_150m_45		),
+	.reset					   (reset				),                         
+	.data_in						(data_process   	),
+	.interval               (interval			)
+);
+
+rx_dds 
+#(
+	.CLK_FREQ 		(CLK_FREQ  ),
+   .BAUD_RATE 		(BAUD_RATE ),
+   .DATA_WIDTH		(DATA_WIDTH),
+   .STOP_WIDTH		(STOP_WIDTH),
+   .CHACK_TYPE		(CHACK_TYPE)
+)rx_dds_inst
+(
+	.clk				(clk),
+	.reset			(reset),              
+	.clk_125m		(clk_125m),
+	                
+	.uart_rxd		(uart_rxd),
+	.dds_en			(total_ena),               
+	.dac_clk			(dac_clk),
+	.done				(done),
+	.dac_data		(dac_data)
+);
+
+top 
+#(
+	.CLK_FREQ 		(CLK_FREQ  ),
+   .BAUD_RATE 		(BAUD_RATE ),
+   .DATA_WIDTH		(DATA_WIDTH),
+   .STOP_WIDTH		(STOP_WIDTH),
+   .CHACK_TYPE		(CHACK_TYPE)
+)top_inst
+(
+	.clk				(clk),
+	.reset			(reset),
+	.tx_ena			(total_ena),				//tx_ena
+	.interval		(interval),
+	                
+	.uart_txd		(uart_txd)
+);
+
+low_power 
+#(
+	.CLK_FREQ 		(CLK_FREQ  ),
+   .BAUD_RATE 		(BAUD_RATE ),
+   .DATA_WIDTH		(DATA_WIDTH),
+   .STOP_WIDTH		(STOP_WIDTH),
+   .CHACK_TYPE		(CHACK_TYPE)
+)low_power_inst	 
+(
+	.clk				(clk),
+	.reset			(reset),
+	
+	.uart_rx			(uart_rxd),
+	
+	.adc_oe			(adc_oe),
+	.adc_shdn		(adc_shdn),
+	.dac_sleep		(dac_sleep),
+	.func_en			(total_ena)
+);
+
+assign adc_clk_p = clk_150m;
+assign adc_clk_n = ~clk_150m;
+
+endmodule

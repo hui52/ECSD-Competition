@@ -1,0 +1,14 @@
+Partition Merge Status : Successful - Tue Jan 13 10:38:18 2026
+Quartus II 64-Bit Version : 13.1.0 Build 162 10/23/2013 SJ Full Version
+Revision Name : wxwy4
+Top-level Entity Name : TOP_NEW
+Family : Cyclone IV E
+Total logic elements : 5,605
+    Total combinational functions : 4,391
+    Dedicated logic registers : 3,836
+Total registers : 3836
+Total pins : 33
+Total virtual pins : 0
+Total memory bits : 100,352
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 2

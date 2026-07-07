@@ -1,0 +1,171 @@
+--lpm_mux CBX_DECLARE_ALL_CONNECTED_PORTS="OFF" DEVICE_FAMILY="Cyclone IV E" LPM_SIZE=4 LPM_WIDTH=67 LPM_WIDTHS=2 data result sel
+--VERSION_BEGIN 13.1 cbx_lpm_mux 2013:10:23:18:05:48:SJ cbx_mgl 2013:10:23:18:06:54:SJ  VERSION_END
+
+
+-- Copyright (C) 1991-2013 Altera Corporation
+--  Your use of Altera Corporation's design tools, logic functions 
+--  and other software and tools, and its AMPP partner logic 
+--  functions, and any output files from any of the foregoing 
+--  (including device programming or simulation files), and any 
+--  associated documentation or information are expressly subject 
+--  to the terms and conditions of the Altera Program License 
+--  Subscription Agreement, Altera MegaCore Function License 
+--  Agreement, or other applicable license agreement, including, 
+--  without limitation, that your use is for the sole purpose of 
+--  programming logic devices manufactured by Altera and sold by 
+--  Altera or its authorized distributors.  Please refer to the 
+--  applicable agreement for further details.
+
+
+
+--synthesis_resources = lut 134 
+SUBDESIGN mux_rob
+( 
+	data[267..0]	:	input;
+	result[66..0]	:	output;
+	sel[1..0]	:	input;
+) 
+VARIABLE 
+	result_node[66..0]	: WIRE;
+	sel_node[1..0]	: WIRE;
+	w_data2229w[3..0]	: WIRE;
+	w_data2259w[3..0]	: WIRE;
+	w_data2284w[3..0]	: WIRE;
+	w_data2309w[3..0]	: WIRE;
+	w_data2334w[3..0]	: WIRE;
+	w_data2359w[3..0]	: WIRE;
+	w_data2384w[3..0]	: WIRE;
+	w_data2409w[3..0]	: WIRE;
+	w_data2434w[3..0]	: WIRE;
+	w_data2459w[3..0]	: WIRE;
+	w_data2484w[3..0]	: WIRE;
+	w_data2509w[3..0]	: WIRE;
+	w_data2534w[3..0]	: WIRE;
+	w_data2559w[3..0]	: WIRE;
+	w_data2584w[3..0]	: WIRE;
+	w_data2609w[3..0]	: WIRE;
+	w_data2634w[3..0]	: WIRE;
+	w_data2659w[3..0]	: WIRE;
+	w_data2684w[3..0]	: WIRE;
+	w_data2709w[3..0]	: WIRE;
+	w_data2734w[3..0]	: WIRE;
+	w_data2759w[3..0]	: WIRE;
+	w_data2784w[3..0]	: WIRE;
+	w_data2809w[3..0]	: WIRE;
+	w_data2834w[3..0]	: WIRE;
+	w_data2859w[3..0]	: WIRE;
+	w_data2884w[3..0]	: WIRE;
+	w_data2909w[3..0]	: WIRE;
+	w_data2934w[3..0]	: WIRE;
+	w_data2959w[3..0]	: WIRE;
+	w_data2984w[3..0]	: WIRE;
+	w_data3009w[3..0]	: WIRE;
+	w_data3034w[3..0]	: WIRE;
+	w_data3059w[3..0]	: WIRE;
+	w_data3084w[3..0]	: WIRE;
+	w_data3109w[3..0]	: WIRE;
+	w_data3134w[3..0]	: WIRE;
+	w_data3159w[3..0]	: WIRE;
+	w_data3184w[3..0]	: WIRE;
+	w_data3209w[3..0]	: WIRE;
+	w_data3234w[3..0]	: WIRE;
+	w_data3259w[3..0]	: WIRE;
+	w_data3284w[3..0]	: WIRE;
+	w_data3309w[3..0]	: WIRE;
+	w_data3334w[3..0]	: WIRE;
+	w_data3359w[3..0]	: WIRE;
+	w_data3384w[3..0]	: WIRE;
+	w_data3409w[3..0]	: WIRE;
+	w_data3434w[3..0]	: WIRE;
+	w_data3459w[3..0]	: WIRE;
+	w_data3484w[3..0]	: WIRE;
+	w_data3509w[3..0]	: WIRE;
+	w_data3534w[3..0]	: WIRE;
+	w_data3559w[3..0]	: WIRE;
+	w_data3584w[3..0]	: WIRE;
+	w_data3609w[3..0]	: WIRE;
+	w_data3634w[3..0]	: WIRE;
+	w_data3659w[3..0]	: WIRE;
+	w_data3684w[3..0]	: WIRE;
+	w_data3709w[3..0]	: WIRE;
+	w_data3734w[3..0]	: WIRE;
+	w_data3759w[3..0]	: WIRE;
+	w_data3784w[3..0]	: WIRE;
+	w_data3809w[3..0]	: WIRE;
+	w_data3834w[3..0]	: WIRE;
+	w_data3859w[3..0]	: WIRE;
+	w_data3884w[3..0]	: WIRE;
+
+BEGIN 
+	result[] = result_node[];
+	result_node[] = ( (((w_data3884w[1..1] & sel_node[0..0]) & (! (((w_data3884w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3884w[2..2]))))) # ((((w_data3884w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3884w[2..2]))) & (w_data3884w[3..3] # (! sel_node[0..0])))), (((w_data3859w[1..1] & sel_node[0..0]) & (! (((w_data3859w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3859w[2..2]))))) # ((((w_data3859w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3859w[2..2]))) & (w_data3859w[3..3] # (! sel_node[0..0])))), (((w_data3834w[1..1] & sel_node[0..0]) & (! (((w_data3834w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3834w[2..2]))))) # ((((w_data3834w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3834w[2..2]))) & (w_data3834w[3..3] # (! sel_node[0..0])))), (((w_data3809w[1..1] & sel_node[0..0]) & (! (((w_data3809w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3809w[2..2]))))) # ((((w_data3809w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3809w[2..2]))) & (w_data3809w[3..3] # (! sel_node[0..0])))), (((w_data3784w[1..1] & sel_node[0..0]) & (! (((w_data3784w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3784w[2..2]))))) # ((((w_data3784w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3784w[2..2]))) & (w_data3784w[3..3] # (! sel_node[0..0])))), (((w_data3759w[1..1] & sel_node[0..0]) & (! (((w_data3759w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3759w[2..2]))))) # ((((w_data3759w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3759w[2..2]))) & (w_data3759w[3..3] # (! sel_node[0..0])))), (((w_data3734w[1..1] & sel_node[0..0]) & (! (((w_data3734w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3734w[2..2]))))) # ((((w_data3734w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3734w[2..2]))) & (w_data3734w[3..3] # (! sel_node[0..0])))), (((w_data3709w[1..1] & sel_node[0..0]) & (! (((w_data3709w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3709w[2..2]))))) # ((((w_data3709w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3709w[2..2]))) & (w_data3709w[3..3] # (! sel_node[0..0])))), (((w_data3684w[1..1] & sel_node[0..0]) & (! (((w_data3684w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3684w[2..2]))))) # ((((w_data3684w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3684w[2..2]))) & (w_data3684w[3..3] # (! sel_node[0..0])))), (((w_data3659w[1..1] & sel_node[0..0]) & (! (((w_data3659w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3659w[2..2]))))) # ((((w_data3659w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3659w[2..2]))) & (w_data3659w[3..3] # (! sel_node[0..0])))), (((w_data3634w[1..1] & sel_node[0..0]) & (! (((w_data3634w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3634w[2..2]))))) # ((((w_data3634w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3634w[2..2]))) & (w_data3634w[3..3] # (! sel_node[0..0])))), (((w_data3609w[1..1] & sel_node[0..0]) & (! (((w_data3609w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3609w[2..2]))))) # ((((w_data3609w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3609w[2..2]))) & (w_data3609w[3..3] # (! sel_node[0..0])))), (((w_data3584w[1..1] & sel_node[0..0]) & (! (((w_data3584w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3584w[2..2]))))) # ((((w_data3584w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3584w[2..2]))) & (w_data3584w[3..3] # (! sel_node[0..0])))), (((w_data3559w[1..1] & sel_node[0..0]) & (! (((w_data3559w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3559w[2..2]))))) # ((((w_data3559w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3559w[2..2]))) & (w_data3559w[3..3] # (! sel_node[0..0])))), (((w_data3534w[1..1] & sel_node[0..0]) & (! (((w_data3534w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3534w[2..2]))))) # ((((w_data3534w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3534w[2..2]))) & (w_data3534w[3..3] # (! sel_node[0..0])))), (((w_data3509w[1..1] & sel_node[0..0]) & (! (((w_data3509w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3509w[2..2]))))) # ((((w_data3509w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3509w[2..2]))) & (w_data3509w[3..3] # (! sel_node[0..0])))), (((w_data3484w[1..1] & sel_node[0..0]) & (! (((w_data3484w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3484w[2..2]))))) # ((((w_data3484w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3484w[2..2]))) & (w_data3484w[3..3] # (! sel_node[0..0])))), (((w_data3459w[1..1] & sel_node[0..0]) & (! (((w_data3459w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3459w[2..2]))))) # ((((w_data3459w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3459w[2..2]))) & (w_data3459w[3..3] # (! sel_node[0..0])))), (((w_data3434w[1..1] & sel_node[0..0]) & (! (((w_data3434w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3434w[2..2]))))) # ((((w_data3434w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3434w[2..2]))) & (w_data3434w[3..3] # (! sel_node[0..0])))), (((w_data3409w[1..1] & sel_node[0..0]) & (! (((w_data3409w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3409w[2..2]))))) # ((((w_data3409w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3409w[2..2]))) & (w_data3409w[3..3] # (! sel_node[0..0])))), (((w_data3384w[1..1] & sel_node[0..0]) & (! (((w_data3384w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3384w[2..2]))))) # ((((w_data3384w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3384w[2..2]))) & (w_data3384w[3..3] # (! sel_node[0..0])))), (((w_data3359w[1..1] & sel_node[0..0]) & (! (((w_data3359w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3359w[2..2]))))) # ((((w_data3359w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3359w[2..2]))) & (w_data3359w[3..3] # (! sel_node[0..0])))), (((w_data3334w[1..1] & sel_node[0..0]) & (! (((w_data3334w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3334w[2..2]))))) # ((((w_data3334w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3334w[2..2]))) & (w_data3334w[3..3] # (! sel_node[0..0])))), (((w_data3309w[1..1] & sel_node[0..0]) & (! (((w_data3309w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3309w[2..2]))))) # ((((w_data3309w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3309w[2..2]))) & (w_data3309w[3..3] # (! sel_node[0..0])))), (((w_data3284w[1..1] & sel_node[0..0]) & (! (((w_data3284w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3284w[2..2]))))) # ((((w_data3284w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3284w[2..2]))) & (w_data3284w[3..3] # (! sel_node[0..0])))), (((w_data3259w[1..1] & sel_node[0..0]) & (! (((w_data3259w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3259w[2..2]))))) # ((((w_data3259w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3259w[2..2]))) & (w_data3259w[3..3] # (! sel_node[0..0])))), (((w_data3234w[1..1] & sel_node[0..0]) & (! (((w_data3234w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3234w[2..2]))))) # ((((w_data3234w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3234w[2..2]))) & (w_data3234w[3..3] # (! sel_node[0..0])))), (((w_data3209w[1..1] & sel_node[0..0]) & (! (((w_data3209w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3209w[2..2]))))) # ((((w_data3209w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3209w[2..2]))) & (w_data3209w[3..3] # (! sel_node[0..0])))), (((w_data3184w[1..1] & sel_node[0..0]) & (! (((w_data3184w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3184w[2..2]))))) # ((((w_data3184w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3184w[2..2]))) & (w_data3184w[3..3] # (! sel_node[0..0])))), (((w_data3159w[1..1] & sel_node[0..0]) & (! (((w_data3159w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3159w[2..2]))))) # ((((w_data3159w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3159w[2..2]))) & (w_data3159w[3..3] # (! sel_node[0..0])))), (((w_data3134w[1..1] & sel_node[0..0]) & (! (((w_data3134w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3134w[2..2]))))) # ((((w_data3134w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3134w[2..2]))) & (w_data3134w[3..3] # (! sel_node[0..0])))), (((w_data3109w[1..1] & sel_node[0..0]) & (! (((w_data3109w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3109w[2..2]))))) # ((((w_data3109w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3109w[2..2]))) & (w_data3109w[3..3] # (! sel_node[0..0])))), (((w_data3084w[1..1] & sel_node[0..0]) & (! (((w_data3084w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3084w[2..2]))))) # ((((w_data3084w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3084w[2..2]))) & (w_data3084w[3..3] # (! sel_node[0..0])))), (((w_data3059w[1..1] & sel_node[0..0]) & (! (((w_data3059w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3059w[2..2]))))) # ((((w_data3059w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3059w[2..2]))) & (w_data3059w[3..3] # (! sel_node[0..0])))), (((w_data3034w[1..1] & sel_node[0..0]) & (! (((w_data3034w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3034w[2..2]))))) # ((((w_data3034w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3034w[2..2]))) & (w_data3034w[3..3] # (! sel_node[0..0])))), (((w_data3009w[1..1] & sel_node[0..0]) & (! (((w_data3009w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3009w[2..2]))))) # ((((w_data3009w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data3009w[2..2]))) & (w_data3009w[3..3] # (! sel_node[0..0])))), (((w_data2984w[1..1] & sel_node[0..0]) & (! (((w_data2984w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2984w[2..2]))))) # ((((w_data2984w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2984w[2..2]))) & (w_data2984w[3..3] # (! sel_node[0..0])))), (((w_data2959w[1..1] & sel_node[0..0]) & (! (((w_data2959w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2959w[2..2]))))) # ((((w_data2959w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2959w[2..2]))) & (w_data2959w[3..3] # (! sel_node[0..0])))), (((w_data2934w[1..1] & sel_node[0..0]) & (! (((w_data2934w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2934w[2..2]))))) # ((((w_data2934w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2934w[2..2]))) & (w_data2934w[3..3] # (! sel_node[0..0])))), (((w_data2909w[1..1] & sel_node[0..0]) & (! (((w_data2909w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2909w[2..2]))))) # ((((w_data2909w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2909w[2..2]))) & (w_data2909w[3..3] # (! sel_node[0..0])))), (((w_data2884w[1..1] & sel_node[0..0]) & (! (((w_data2884w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2884w[2..2]))))) # ((((w_data2884w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2884w[2..2]))) & (w_data2884w[3..3] # (! sel_node[0..0])))), (((w_data2859w[1..1] & sel_node[0..0]) & (! (((w_data2859w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2859w[2..2]))))) # ((((w_data2859w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2859w[2..2]))) & (w_data2859w[3..3] # (! sel_node[0..0])))), (((w_data2834w[1..1] & sel_node[0..0]) & (! (((w_data2834w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2834w[2..2]))))) # ((((w_data2834w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2834w[2..2]))) & (w_data2834w[3..3] # (! sel_node[0..0])))), (((w_data2809w[1..1] & sel_node[0..0]) & (! (((w_data2809w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2809w[2..2]))))) # ((((w_data2809w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2809w[2..2]))) & (w_data2809w[3..3] # (! sel_node[0..0])))), (((w_data2784w[1..1] & sel_node[0..0]) & (! (((w_data2784w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2784w[2..2]))))) # ((((w_data2784w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2784w[2..2]))) & (w_data2784w[3..3] # (! sel_node[0..0])))), (((w_data2759w[1..1] & sel_node[0..0]) & (! (((w_data2759w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2759w[2..2]))))) # ((((w_data2759w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2759w[2..2]))) & (w_data2759w[3..3] # (! sel_node[0..0])))), (((w_data2734w[1..1] & sel_node[0..0]) & (! (((w_data2734w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2734w[2..2]))))) # ((((w_data2734w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2734w[2..2]))) & (w_data2734w[3..3] # (! sel_node[0..0])))), (((w_data2709w[1..1] & sel_node[0..0]) & (! (((w_data2709w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2709w[2..2]))))) # ((((w_data2709w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2709w[2..2]))) & (w_data2709w[3..3] # (! sel_node[0..0])))), (((w_data2684w[1..1] & sel_node[0..0]) & (! (((w_data2684w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2684w[2..2]))))) # ((((w_data2684w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2684w[2..2]))) & (w_data2684w[3..3] # (! sel_node[0..0])))), (((w_data2659w[1..1] & sel_node[0..0]) & (! (((w_data2659w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2659w[2..2]))))) # ((((w_data2659w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2659w[2..2]))) & (w_data2659w[3..3] # (! sel_node[0..0])))), (((w_data2634w[1..1] & sel_node[0..0]) & (! (((w_data2634w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2634w[2..2]))))) # ((((w_data2634w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2634w[2..2]))) & (w_data2634w[3..3] # (! sel_node[0..0])))), (((w_data2609w[1..1] & sel_node[0..0]) & (! (((w_data2609w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2609w[2..2]))))) # ((((w_data2609w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2609w[2..2]))) & (w_data2609w[3..3] # (! sel_node[0..0])))), (((w_data2584w[1..1] & sel_node[0..0]) & (! (((w_data2584w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2584w[2..2]))))) # ((((w_data2584w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2584w[2..2]))) & (w_data2584w[3..3] # (! sel_node[0..0])))), (((w_data2559w[1..1] & sel_node[0..0]) & (! (((w_data2559w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2559w[2..2]))))) # ((((w_data2559w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2559w[2..2]))) & (w_data2559w[3..3] # (! sel_node[0..0])))), (((w_data2534w[1..1] & sel_node[0..0]) & (! (((w_data2534w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2534w[2..2]))))) # ((((w_data2534w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2534w[2..2]))) & (w_data2534w[3..3] # (! sel_node[0..0])))), (((w_data2509w[1..1] & sel_node[0..0]) & (! (((w_data2509w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2509w[2..2]))))) # ((((w_data2509w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2509w[2..2]))) & (w_data2509w[3..3] # (! sel_node[0..0])))), (((w_data2484w[1..1] & sel_node[0..0]) & (! (((w_data2484w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2484w[2..2]))))) # ((((w_data2484w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2484w[2..2]))) & (w_data2484w[3..3] # (! sel_node[0..0])))), (((w_data2459w[1..1] & sel_node[0..0]) & (! (((w_data2459w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2459w[2..2]))))) # ((((w_data2459w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2459w[2..2]))) & (w_data2459w[3..3] # (! sel_node[0..0])))), (((w_data2434w[1..1] & sel_node[0..0]) & (! (((w_data2434w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2434w[2..2]))))) # ((((w_data2434w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2434w[2..2]))) & (w_data2434w[3..3] # (! sel_node[0..0])))), (((w_data2409w[1..1] & sel_node[0..0]) & (! (((w_data2409w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2409w[2..2]))))) # ((((w_data2409w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2409w[2..2]))) & (w_data2409w[3..3] # (! sel_node[0..0])))), (((w_data2384w[1..1] & sel_node[0..0]) & (! (((w_data2384w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2384w[2..2]))))) # ((((w_data2384w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2384w[2..2]))) & (w_data2384w[3..3] # (! sel_node[0..0])))), (((w_data2359w[1..1] & sel_node[0..0]) & (! (((w_data2359w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2359w[2..2]))))) # ((((w_data2359w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2359w[2..2]))) & (w_data2359w[3..3] # (! sel_node[0..0])))), (((w_data2334w[1..1] & sel_node[0..0]) & (! (((w_data2334w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2334w[2..2]))))) # ((((w_data2334w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2334w[2..2]))) & (w_data2334w[3..3] # (! sel_node[0..0])))), (((w_data2309w[1..1] & sel_node[0..0]) & (! (((w_data2309w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2309w[2..2]))))) # ((((w_data2309w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2309w[2..2]))) & (w_data2309w[3..3] # (! sel_node[0..0])))), (((w_data2284w[1..1] & sel_node[0..0]) & (! (((w_data2284w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2284w[2..2]))))) # ((((w_data2284w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2284w[2..2]))) & (w_data2284w[3..3] # (! sel_node[0..0])))), (((w_data2259w[1..1] & sel_node[0..0]) & (! (((w_data2259w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2259w[2..2]))))) # ((((w_data2259w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2259w[2..2]))) & (w_data2259w[3..3] # (! sel_node[0..0])))), (((w_data2229w[1..1] & sel_node[0..0]) & (! (((w_data2229w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2229w[2..2]))))) # ((((w_data2229w[0..0] & (! sel_node[1..1])) & (! sel_node[0..0])) # (sel_node[1..1] & (sel_node[0..0] # w_data2229w[2..2]))) & (w_data2229w[3..3] # (! sel_node[0..0])))));
+	sel_node[] = ( sel[1..0]);
+	w_data2229w[] = ( data[201..201], data[134..134], data[67..67], data[0..0]);
+	w_data2259w[] = ( data[202..202], data[135..135], data[68..68], data[1..1]);
+	w_data2284w[] = ( data[203..203], data[136..136], data[69..69], data[2..2]);
+	w_data2309w[] = ( data[204..204], data[137..137], data[70..70], data[3..3]);
+	w_data2334w[] = ( data[205..205], data[138..138], data[71..71], data[4..4]);
+	w_data2359w[] = ( data[206..206], data[139..139], data[72..72], data[5..5]);
+	w_data2384w[] = ( data[207..207], data[140..140], data[73..73], data[6..6]);
+	w_data2409w[] = ( data[208..208], data[141..141], data[74..74], data[7..7]);
+	w_data2434w[] = ( data[209..209], data[142..142], data[75..75], data[8..8]);
+	w_data2459w[] = ( data[210..210], data[143..143], data[76..76], data[9..9]);
+	w_data2484w[] = ( data[211..211], data[144..144], data[77..77], data[10..10]);
+	w_data2509w[] = ( data[212..212], data[145..145], data[78..78], data[11..11]);
+	w_data2534w[] = ( data[213..213], data[146..146], data[79..79], data[12..12]);
+	w_data2559w[] = ( data[214..214], data[147..147], data[80..80], data[13..13]);
+	w_data2584w[] = ( data[215..215], data[148..148], data[81..81], data[14..14]);
+	w_data2609w[] = ( data[216..216], data[149..149], data[82..82], data[15..15]);
+	w_data2634w[] = ( data[217..217], data[150..150], data[83..83], data[16..16]);
+	w_data2659w[] = ( data[218..218], data[151..151], data[84..84], data[17..17]);
+	w_data2684w[] = ( data[219..219], data[152..152], data[85..85], data[18..18]);
+	w_data2709w[] = ( data[220..220], data[153..153], data[86..86], data[19..19]);
+	w_data2734w[] = ( data[221..221], data[154..154], data[87..87], data[20..20]);
+	w_data2759w[] = ( data[222..222], data[155..155], data[88..88], data[21..21]);
+	w_data2784w[] = ( data[223..223], data[156..156], data[89..89], data[22..22]);
+	w_data2809w[] = ( data[224..224], data[157..157], data[90..90], data[23..23]);
+	w_data2834w[] = ( data[225..225], data[158..158], data[91..91], data[24..24]);
+	w_data2859w[] = ( data[226..226], data[159..159], data[92..92], data[25..25]);
+	w_data2884w[] = ( data[227..227], data[160..160], data[93..93], data[26..26]);
+	w_data2909w[] = ( data[228..228], data[161..161], data[94..94], data[27..27]);
+	w_data2934w[] = ( data[229..229], data[162..162], data[95..95], data[28..28]);
+	w_data2959w[] = ( data[230..230], data[163..163], data[96..96], data[29..29]);
+	w_data2984w[] = ( data[231..231], data[164..164], data[97..97], data[30..30]);
+	w_data3009w[] = ( data[232..232], data[165..165], data[98..98], data[31..31]);
+	w_data3034w[] = ( data[233..233], data[166..166], data[99..99], data[32..32]);
+	w_data3059w[] = ( data[234..234], data[167..167], data[100..100], data[33..33]);
+	w_data3084w[] = ( data[235..235], data[168..168], data[101..101], data[34..34]);
+	w_data3109w[] = ( data[236..236], data[169..169], data[102..102], data[35..35]);
+	w_data3134w[] = ( data[237..237], data[170..170], data[103..103], data[36..36]);
+	w_data3159w[] = ( data[238..238], data[171..171], data[104..104], data[37..37]);
+	w_data3184w[] = ( data[239..239], data[172..172], data[105..105], data[38..38]);
+	w_data3209w[] = ( data[240..240], data[173..173], data[106..106], data[39..39]);
+	w_data3234w[] = ( data[241..241], data[174..174], data[107..107], data[40..40]);
+	w_data3259w[] = ( data[242..242], data[175..175], data[108..108], data[41..41]);
+	w_data3284w[] = ( data[243..243], data[176..176], data[109..109], data[42..42]);
+	w_data3309w[] = ( data[244..244], data[177..177], data[110..110], data[43..43]);
+	w_data3334w[] = ( data[245..245], data[178..178], data[111..111], data[44..44]);
+	w_data3359w[] = ( data[246..246], data[179..179], data[112..112], data[45..45]);
+	w_data3384w[] = ( data[247..247], data[180..180], data[113..113], data[46..46]);
+	w_data3409w[] = ( data[248..248], data[181..181], data[114..114], data[47..47]);
+	w_data3434w[] = ( data[249..249], data[182..182], data[115..115], data[48..48]);
+	w_data3459w[] = ( data[250..250], data[183..183], data[116..116], data[49..49]);
+	w_data3484w[] = ( data[251..251], data[184..184], data[117..117], data[50..50]);
+	w_data3509w[] = ( data[252..252], data[185..185], data[118..118], data[51..51]);
+	w_data3534w[] = ( data[253..253], data[186..186], data[119..119], data[52..52]);
+	w_data3559w[] = ( data[254..254], data[187..187], data[120..120], data[53..53]);
+	w_data3584w[] = ( data[255..255], data[188..188], data[121..121], data[54..54]);
+	w_data3609w[] = ( data[256..256], data[189..189], data[122..122], data[55..55]);
+	w_data3634w[] = ( data[257..257], data[190..190], data[123..123], data[56..56]);
+	w_data3659w[] = ( data[258..258], data[191..191], data[124..124], data[57..57]);
+	w_data3684w[] = ( data[259..259], data[192..192], data[125..125], data[58..58]);
+	w_data3709w[] = ( data[260..260], data[193..193], data[126..126], data[59..59]);
+	w_data3734w[] = ( data[261..261], data[194..194], data[127..127], data[60..60]);
+	w_data3759w[] = ( data[262..262], data[195..195], data[128..128], data[61..61]);
+	w_data3784w[] = ( data[263..263], data[196..196], data[129..129], data[62..62]);
+	w_data3809w[] = ( data[264..264], data[197..197], data[130..130], data[63..63]);
+	w_data3834w[] = ( data[265..265], data[198..198], data[131..131], data[64..64]);
+	w_data3859w[] = ( data[266..266], data[199..199], data[132..132], data[65..65]);
+	w_data3884w[] = ( data[267..267], data[200..200], data[133..133], data[66..66]);
+END;
+--VALID FILE

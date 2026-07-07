@@ -1,0 +1,198 @@
+`timescale 1ns / 1ps
+/*
+*@author:Roxy
+*@company:JNU
+*@date:2025.1.24
+*@function:串口接收指令控制
+*/
+ module rx_dds
+ #(
+	parameter 		CLK_FREQ = 50000000,		
+	parameter 		BAUD_RATE = 115200,
+	parameter		DATA_WIDTH = 8,
+	parameter		STOP_WIDTH = 1,
+	parameter		CHACK_TYPE = 0
+ )(
+	input							clk,
+	input							reset,
+	input							clk_125m,
+	
+	input							uart_rxd,
+	input							dds_en,
+	output						dac_clk,
+	output						done,
+	output			[7:0]		dac_data
+);
+	
+localparam 		WAVE_TYPE = 0;		
+localparam 		CNT_delay = 'd5000000;      
+localparam 		F_WORD = 32'd127131032; 
+localparam 		P_WORD = 14'd4096;	  
+localparam 		CYCLE = 3;		
+localparam 		ENA = 1;	
+
+reg		[2:0]				wave;		
+reg		[31:0]			frequency;
+reg		[3:0]				wave_cycle;
+reg							wave_en;
+
+wire	[DATA_WIDTH-1:0]	uart_rx_data;
+wire							uart_rx_en;
+
+uart_rx 
+#(
+	 .CLK_FREQ 		 		(CLK_FREQ 	),
+    .BAUD_RATE       	(BAUD_RATE  ),
+    .DATA_WIDTH      	(DATA_WIDTH ),
+    .STOP_WIDTH      	(STOP_WIDTH ),
+    .CHACK_TYPE      	(CHACK_TYPE )
+)uart_rx_inst
+(
+	 .clk					(clk),
+    .reset				(reset),
+						
+    .uart_rxd			(uart_rxd),
+						
+    .uart_rx_en		(uart_rx_en),
+    .uart_rx_data   	(uart_rx_data)
+);
+
+
+reg                  frame_rx_en; 
+reg  [31:0]          data32; 
+reg  [11:0]       	threshold;
+
+always @(posedge clk) begin
+   if (reset) begin
+      frequency <= F_WORD;
+      wave <= WAVE_TYPE;
+      wave_en <= ENA;
+      wave_cycle <= CYCLE;
+   end
+   else if (frame_rx_en) begin
+		if (data32 < 32'd10  &&  data32 > 32'd0) begin
+         wave_cycle <= data32[3:0];
+		end 
+		else if (data32 >= 32'd10 && data32 < 32'd1000) begin
+			threshold <= data32[11:0];
+			end 
+		else if (data32 >= 32'd1000) begin
+			frequency <= data32;
+		end
+	end
+end
+
+reg    [31:0]       frequency_1;
+reg    [31:0]       frequency_2;
+reg		[3:0]				cycle_2;
+reg		[3:0]				cycle_1;
+
+always @(posedge clk_125m) begin
+    frequency_1 <= frequency;
+    frequency_2 <= frequency_1;
+    cycle_1 <= wave_cycle;
+    cycle_2 <= cycle_1;
+end
+
+localparam IDLE = 0;
+localparam HEADER = 1;
+localparam DATA1 = 2;
+localparam DATA2 = 3;
+localparam DATA3 = 4;
+localparam DATA4 = 5;
+localparam FOOTER = 6;
+
+reg [2:0] state; 
+reg [2:0] next_state; 
+
+localparam HEADER_VALUE = 8'h0A; 
+localparam FOOTER_VALUE = 8'hFF; 
+
+reg [31:0] data32_reg; 
+reg [2:0] data_cnt;
+
+always@(posedge clk)begin
+    if(reset)begin
+        state <= IDLE;
+        data_cnt <= 'd0;
+        data32_reg <= 'd0;
+        frame_rx_en <= 'd0;
+    end
+    else begin
+        case(state)
+            IDLE: begin
+                frame_rx_en <= 'd0; 
+                data_cnt <= 'd0; 
+                if(uart_rx_en && uart_rx_data == HEADER_VALUE) begin
+                    state <= HEADER;
+                end
+            end
+            HEADER: begin
+                data_cnt <= 'd0;
+                state <= DATA1;
+            end
+            DATA1: begin
+                if(uart_rx_en) begin
+                    data32_reg[7:0] <= uart_rx_data;
+                    data_cnt <= data_cnt + 1;
+                    state <= DATA2;
+                end
+            end
+            DATA2: begin
+                if(uart_rx_en) begin
+                    data32_reg[15:8] <= uart_rx_data;
+                    data_cnt <= data_cnt + 1;
+                    state <= DATA3;
+                end
+            end
+            DATA3: begin
+                if(uart_rx_en) begin
+                    data32_reg[23:16] <= uart_rx_data;
+                    data_cnt <= data_cnt + 1;
+                    state <= DATA4;
+                end
+            end
+            DATA4: begin
+                if(uart_rx_en) begin
+                    data32_reg[31:24] <= uart_rx_data;
+                    data_cnt <= data_cnt + 1;
+                    state <= FOOTER;
+                end
+            end
+            FOOTER: begin
+                if(uart_rx_en && uart_rx_data == FOOTER_VALUE) begin
+                    frame_rx_en <= 'd1;
+                    data32 <= data32_reg;
+                    state <= IDLE;
+                end else if (uart_rx_en) begin
+                    state <= IDLE;
+                end
+            end
+            default: begin
+                state <= IDLE;
+            end
+        endcase
+    end
+end
+
+dds_ctrl
+#(
+    .CNT_delay       (CNT_delay),
+    .P_WORD 	      (P_WORD)
+)
+dds_ctrl_inst
+(
+	.sys_clk     		(clk_125m),
+   .sys_rst_n 		 	(reset),
+	
+   .wave					(wave), 
+	.cycle				(cycle_2), 
+	.ena					(wave_en), 
+	.frequency			(frequency_2), 
+	
+   .dac_clk				(dac_clk),
+   .done             (done),
+   .dac_data         (dac_data)
+);
+                                                                                           
+endmodule

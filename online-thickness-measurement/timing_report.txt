@@ -1,0 +1,556 @@
+----------------
+; Command Info ;
+----------------
+Report Timing: Found 5 setup paths (5 violated).  Worst case slack is -5.959 
+
+Tcl Command:
+    report_timing -setup -file timing_report.txt -npaths 5 -detail full_path
+
+Options:
+    -setup 
+    -npaths 5 
+    -detail full_path 
+    -file {timing_report.txt} 
+
+Delay Model:
+    Slow 1200mV 85C Model
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Summary of Paths                                                                                                                                                                                                                                                                                                                   ;
++--------+--------------------------------------------------------------------------------------------------------------------------------------------------+-------------+--------------------------------------------------------+--------------------------------------------------------+--------------+------------+------------+
+; Slack  ; From Node                                                                                                                                        ; To Node     ; Launch Clock                                           ; Latch Clock                                            ; Relationship ; Clock Skew ; Data Delay ;
++--------+--------------------------------------------------------------------------------------------------------------------------------------------------+-------------+--------------------------------------------------------+--------------------------------------------------------+--------------+------------+------------+
+; -5.959 ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|blk_mem_gen_0:blk_mem_gen_0_inst|altsyncram:altsyncram_component|altsyncram_a0a1:auto_generated|q_a[1] ; dac_data[1] ; clock_inst|altpll_component|auto_generated|pll1|clk[0] ; clock_inst|altpll_component|auto_generated|pll1|clk[0] ; 8.000        ; -4.309     ; 7.630      ;
+; -5.947 ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|blk_mem_gen_1:blk_mem_gen_1_inst|altsyncram:altsyncram_component|altsyncram_arr3:auto_generated|q_a[1] ; dac_data[1] ; clock_inst|altpll_component|auto_generated|pll1|clk[0] ; clock_inst|altpll_component|auto_generated|pll1|clk[0] ; 8.000        ; -4.309     ; 7.618      ;
+; -5.562 ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|balance_1                                                                                              ; dac_data[1] ; clock_inst|altpll_component|auto_generated|pll1|clk[0] ; clock_inst|altpll_component|auto_generated|pll1|clk[0] ; 8.000        ; -3.963     ; 7.579      ;
+; -5.529 ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|balance_2                                                                                              ; dac_data[1] ; clock_inst|altpll_component|auto_generated|pll1|clk[0] ; clock_inst|altpll_component|auto_generated|pll1|clk[0] ; 8.000        ; -3.963     ; 7.546      ;
+; -5.457 ; clock_inst|altpll_component|auto_generated|pll1|clk[2]                                                                                           ; adc_clk_p   ; clock_inst|altpll_component|auto_generated|pll1|clk[2] ; clock_inst|altpll_component|auto_generated|pll1|clk[2] ; 3.333        ; 0.000      ; 6.770      ;
++--------+--------------------------------------------------------------------------------------------------------------------------------------------------+-------------+--------------------------------------------------------+--------------------------------------------------------+--------------+------------+------------+
+
+Path #1: Setup slack is -5.959 (VIOLATED)
+===============================================================================
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Path Summary                                                                                                                                                          ;
++--------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Property           ; Value                                                                                                                                            ;
++--------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+; From Node          ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|blk_mem_gen_0:blk_mem_gen_0_inst|altsyncram:altsyncram_component|altsyncram_a0a1:auto_generated|q_a[1] ;
+; To Node            ; dac_data[1]                                                                                                                                      ;
+; Launch Clock       ; clock_inst|altpll_component|auto_generated|pll1|clk[0]                                                                                           ;
+; Latch Clock        ; clock_inst|altpll_component|auto_generated|pll1|clk[0]                                                                                           ;
+; Data Arrival Time  ; 7.013                                                                                                                                            ;
+; Data Required Time ; 1.054                                                                                                                                            ;
+; Slack              ; -5.959 (VIOLATED)                                                                                                                                ;
++--------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------+
+; Statistics                                                                           ;
++------------------------+--------+-------+-------------+------------+--------+--------+
+; Property               ; Value  ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++------------------------+--------+-------+-------------+------------+--------+--------+
+; Setup Relationship     ; 8.000  ;       ;             ;            ;        ;        ;
+; Clock Skew             ; -4.309 ;       ;             ;            ;        ;        ;
+; Data Delay             ; 7.630  ;       ;             ;            ;        ;        ;
+; Number of Logic Levels ;        ; 1     ;             ;            ;        ;        ;
+; Physical Delays        ;        ;       ;             ;            ;        ;        ;
+;  Arrival Path          ;        ;       ;             ;            ;        ;        ;
+;   Clock                ;        ;       ;             ;            ;        ;        ;
+;    IC                  ;        ; 6     ; 8.901       ; 83         ; 0.000  ; 2.340  ;
+;    Cell                ;        ; 6     ; 1.780       ; 16         ; 0.000  ; 1.014  ;
+;    PLL Compensation    ;        ; 2     ; -11.298     ; 0          ; -6.664 ; -4.634 ;
+;   Data                 ;        ;       ;             ;            ;        ;        ;
+;    IC                  ;        ; 2     ; 2.253       ; 29         ; 0.567  ; 1.686  ;
+;    Cell                ;        ; 4     ; 5.043       ; 66         ; 0.000  ; 4.518  ;
+;    uTco                ;        ; 1     ; 0.334       ; 4          ; 0.334  ; 0.334  ;
+;  Required Path         ;        ;       ;             ;            ;        ;        ;
+;   Clock                ;        ;       ;             ;            ;        ;        ;
+;    IC                  ;        ; 4     ; 5.382       ; 87         ; 0.000  ; 2.246  ;
+;    Cell                ;        ; 4     ; 0.766       ; 12         ; 0.000  ; 0.766  ;
+;    PLL Compensation    ;        ; 2     ; -11.560     ; 0          ; -6.816 ; -4.744 ;
++------------------------+--------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                                                                               ;
++----------+----------+----+------+--------+-------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Total    ; Incr     ; RF ; Type ; Fanout ; Location          ; Element                                                                                                                                          ;
++----------+----------+----+------+--------+-------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+; 0.000    ; 0.000    ;    ;      ;        ;                   ; launch edge time                                                                                                                                 ;
+; -0.617   ; -0.617   ;    ;      ;        ;                   ; clock path                                                                                                                                       ;
+;   0.000  ;   0.000  ;    ;      ;        ;                   ; source latency                                                                                                                                   ;
+;   0.000  ;   0.000  ;    ;      ; 1      ; PIN_23            ; sys_clk                                                                                                                                          ;
+;   0.000  ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X0_Y11_N8  ; sys_clk~input|i                                                                                                                                  ;
+;   0.766  ;   0.766  ; RR ; CELL ; 1      ; IOIBUF_X0_Y11_N8  ; sys_clk~input|o                                                                                                                                  ;
+;   3.102  ;   2.336  ; RR ; IC   ; 1      ; PLL_1             ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|inclk[0]                                                                          ;
+;   -3.562 ;   -6.664 ; RR ; COMP ; 1      ; PLL_1             ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|observablevcoout                                                                  ;
+;   -3.562 ;   0.000  ; RR ; CELL ; 1      ; PLL_1             ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|clk[0]                                                                            ;
+;   -1.222 ;   2.340  ; RR ; IC   ; 1      ; CLKCTRL_G3        ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|inclk[0]                                                      ;
+;   -1.222 ;   0.000  ; RR ; CELL ; 406    ; CLKCTRL_G3        ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|outclk                                                        ;
+;   -0.292 ;   0.930  ; RR ; IC   ; 1      ; PLL_2             ; clock_inst|altpll_component|auto_generated|pll1|inclk[0]                                                                                         ;
+;   -4.926 ;   -4.634 ; RR ; COMP ; 3      ; PLL_2             ; clock_inst|altpll_component|auto_generated|pll1|observablevcoout                                                                                 ;
+;   -4.926 ;   0.000  ; RR ; CELL ; 1      ; PLL_2             ; clock_inst|altpll_component|auto_generated|pll1|clk[0]                                                                                           ;
+;   -2.588 ;   2.338  ; RR ; IC   ; 1      ; CLKCTRL_G8        ; clock_inst|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|inclk[0]                                                                     ;
+;   -2.588 ;   0.000  ; RR ; CELL ; 189    ; CLKCTRL_G8        ; clock_inst|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|outclk                                                                       ;
+;   -1.631 ;   0.957  ; RR ; IC   ; 17     ; M9K_X15_Y4_N0     ; rx_dds_inst|dds_ctrl_inst|blk_mem_gen_0_inst|altsyncram_component|auto_generated|ram_block1a0|clk0                                               ;
+;   -0.617 ;   1.014  ; RR ; CELL ; 1      ; M9K_X15_Y4_N0     ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|blk_mem_gen_0:blk_mem_gen_0_inst|altsyncram:altsyncram_component|altsyncram_a0a1:auto_generated|q_a[1] ;
+; 7.013    ; 7.630    ;    ;      ;        ;                   ; data path                                                                                                                                        ;
+;   -0.283 ;   0.334  ;    ; uTco ; 1      ; M9K_X15_Y4_N0     ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|blk_mem_gen_0:blk_mem_gen_0_inst|altsyncram:altsyncram_component|altsyncram_a0a1:auto_generated|q_a[1] ;
+;   -0.230 ;   0.053  ; RR ; CELL ; 1      ; M9K_X15_Y4_N0     ; rx_dds_inst|dds_ctrl_inst|blk_mem_gen_0_inst|altsyncram_component|auto_generated|ram_block1a0|portadataout[1]                                    ;
+;   0.337  ;   0.567  ; RR ; IC   ; 1      ; LCCOMB_X14_Y4_N22 ; rx_dds_inst|dds_ctrl_inst|dac_data~2|datab                                                                                                       ;
+;   0.809  ;   0.472  ; RR ; CELL ; 1      ; LCCOMB_X14_Y4_N22 ; rx_dds_inst|dds_ctrl_inst|dac_data~2|combout                                                                                                     ;
+;   2.495  ;   1.686  ; RR ; IC   ; 1      ; IOOBUF_X0_Y7_N2   ; dac_data[1]~output|i                                                                                                                             ;
+;   7.013  ;   4.518  ; RR ; CELL ; 1      ; IOOBUF_X0_Y7_N2   ; dac_data[1]~output|o                                                                                                                             ;
+;   7.013  ;   0.000  ; RR ; CELL ; 0      ; PIN_31            ; dac_data[1]                                                                                                                                      ;
++----------+----------+----+------+--------+-------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                        ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+; Total    ; Incr     ; RF ; Type ; Fanout ; Location         ; Element                                                                                     ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+; 8.000    ; 8.000    ;    ;      ;        ;                  ; latch edge time                                                                             ;
+; 3.074    ; -4.926   ;    ;      ;        ;                  ; clock path                                                                                  ;
+;   8.000  ;   0.000  ;    ;      ;        ;                  ; source latency                                                                              ;
+;   8.000  ;   0.000  ;    ;      ; 1      ; PIN_23           ; sys_clk                                                                                     ;
+;   8.000  ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X0_Y11_N8 ; sys_clk~input|i                                                                             ;
+;   8.766  ;   0.766  ; RR ; CELL ; 1      ; IOIBUF_X0_Y11_N8 ; sys_clk~input|o                                                                             ;
+;   11.009 ;   2.243  ; RR ; IC   ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|inclk[0]                     ;
+;   4.193  ;   -6.816 ; RR ; COMP ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|observablevcoout             ;
+;   4.193  ;   0.000  ; RR ; CELL ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|clk[0]                       ;
+;   6.439  ;   2.246  ; RR ; IC   ; 1      ; CLKCTRL_G3       ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|inclk[0] ;
+;   6.439  ;   0.000  ; RR ; CELL ; 406    ; CLKCTRL_G3       ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|outclk   ;
+;   7.332  ;   0.893  ; RR ; IC   ; 1      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|inclk[0]                                    ;
+;   2.588  ;   -4.744 ; RR ; COMP ; 3      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|observablevcoout                            ;
+;   2.588  ;   0.000  ; RR ; CELL ; 1      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|clk[0]                                      ;
+;   3.074  ;   0.486  ;    ;      ;        ;                  ; clock pessimism removed                                                                     ;
+; 3.054    ; -0.020   ;    ;      ;        ;                  ; clock uncertainty                                                                           ;
+; 1.054    ; -2.000   ; R  ; oExt ; 0      ; PIN_31           ; dac_data[1]                                                                                 ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #2: Setup slack is -5.947 (VIOLATED)
+===============================================================================
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Path Summary                                                                                                                                                          ;
++--------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Property           ; Value                                                                                                                                            ;
++--------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+; From Node          ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|blk_mem_gen_1:blk_mem_gen_1_inst|altsyncram:altsyncram_component|altsyncram_arr3:auto_generated|q_a[1] ;
+; To Node            ; dac_data[1]                                                                                                                                      ;
+; Launch Clock       ; clock_inst|altpll_component|auto_generated|pll1|clk[0]                                                                                           ;
+; Latch Clock        ; clock_inst|altpll_component|auto_generated|pll1|clk[0]                                                                                           ;
+; Data Arrival Time  ; 7.001                                                                                                                                            ;
+; Data Required Time ; 1.054                                                                                                                                            ;
+; Slack              ; -5.947 (VIOLATED)                                                                                                                                ;
++--------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------+
+; Statistics                                                                           ;
++------------------------+--------+-------+-------------+------------+--------+--------+
+; Property               ; Value  ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++------------------------+--------+-------+-------------+------------+--------+--------+
+; Setup Relationship     ; 8.000  ;       ;             ;            ;        ;        ;
+; Clock Skew             ; -4.309 ;       ;             ;            ;        ;        ;
+; Data Delay             ; 7.618  ;       ;             ;            ;        ;        ;
+; Number of Logic Levels ;        ; 1     ;             ;            ;        ;        ;
+; Physical Delays        ;        ;       ;             ;            ;        ;        ;
+;  Arrival Path          ;        ;       ;             ;            ;        ;        ;
+;   Clock                ;        ;       ;             ;            ;        ;        ;
+;    IC                  ;        ; 6     ; 8.901       ; 83         ; 0.000  ; 2.340  ;
+;    Cell                ;        ; 6     ; 1.780       ; 16         ; 0.000  ; 1.014  ;
+;    PLL Compensation    ;        ; 2     ; -11.298     ; 0          ; -6.664 ; -4.634 ;
+;   Data                 ;        ;       ;             ;            ;        ;        ;
+;    IC                  ;        ; 2     ; 2.536       ; 33         ; 0.850  ; 1.686  ;
+;    Cell                ;        ; 4     ; 4.748       ; 62         ; 0.000  ; 4.518  ;
+;    uTco                ;        ; 1     ; 0.334       ; 4          ; 0.334  ; 0.334  ;
+;  Required Path         ;        ;       ;             ;            ;        ;        ;
+;   Clock                ;        ;       ;             ;            ;        ;        ;
+;    IC                  ;        ; 4     ; 5.382       ; 87         ; 0.000  ; 2.246  ;
+;    Cell                ;        ; 4     ; 0.766       ; 12         ; 0.000  ; 0.766  ;
+;    PLL Compensation    ;        ; 2     ; -11.560     ; 0          ; -6.816 ; -4.744 ;
++------------------------+--------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                                                                               ;
++----------+----------+----+------+--------+-------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Total    ; Incr     ; RF ; Type ; Fanout ; Location          ; Element                                                                                                                                          ;
++----------+----------+----+------+--------+-------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+; 0.000    ; 0.000    ;    ;      ;        ;                   ; launch edge time                                                                                                                                 ;
+; -0.617   ; -0.617   ;    ;      ;        ;                   ; clock path                                                                                                                                       ;
+;   0.000  ;   0.000  ;    ;      ;        ;                   ; source latency                                                                                                                                   ;
+;   0.000  ;   0.000  ;    ;      ; 1      ; PIN_23            ; sys_clk                                                                                                                                          ;
+;   0.000  ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X0_Y11_N8  ; sys_clk~input|i                                                                                                                                  ;
+;   0.766  ;   0.766  ; RR ; CELL ; 1      ; IOIBUF_X0_Y11_N8  ; sys_clk~input|o                                                                                                                                  ;
+;   3.102  ;   2.336  ; RR ; IC   ; 1      ; PLL_1             ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|inclk[0]                                                                          ;
+;   -3.562 ;   -6.664 ; RR ; COMP ; 1      ; PLL_1             ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|observablevcoout                                                                  ;
+;   -3.562 ;   0.000  ; RR ; CELL ; 1      ; PLL_1             ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|clk[0]                                                                            ;
+;   -1.222 ;   2.340  ; RR ; IC   ; 1      ; CLKCTRL_G3        ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|inclk[0]                                                      ;
+;   -1.222 ;   0.000  ; RR ; CELL ; 406    ; CLKCTRL_G3        ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|outclk                                                        ;
+;   -0.292 ;   0.930  ; RR ; IC   ; 1      ; PLL_2             ; clock_inst|altpll_component|auto_generated|pll1|inclk[0]                                                                                         ;
+;   -4.926 ;   -4.634 ; RR ; COMP ; 3      ; PLL_2             ; clock_inst|altpll_component|auto_generated|pll1|observablevcoout                                                                                 ;
+;   -4.926 ;   0.000  ; RR ; CELL ; 1      ; PLL_2             ; clock_inst|altpll_component|auto_generated|pll1|clk[0]                                                                                           ;
+;   -2.588 ;   2.338  ; RR ; IC   ; 1      ; CLKCTRL_G8        ; clock_inst|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|inclk[0]                                                                     ;
+;   -2.588 ;   0.000  ; RR ; CELL ; 189    ; CLKCTRL_G8        ; clock_inst|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|outclk                                                                       ;
+;   -1.631 ;   0.957  ; RR ; IC   ; 17     ; M9K_X15_Y4_N0     ; rx_dds_inst|dds_ctrl_inst|blk_mem_gen_0_inst|altsyncram_component|auto_generated|ram_block1a0|clk0                                               ;
+;   -0.617 ;   1.014  ; RR ; CELL ; 1      ; M9K_X15_Y4_N0     ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|blk_mem_gen_1:blk_mem_gen_1_inst|altsyncram:altsyncram_component|altsyncram_arr3:auto_generated|q_a[1] ;
+; 7.001    ; 7.618    ;    ;      ;        ;                   ; data path                                                                                                                                        ;
+;   -0.283 ;   0.334  ;    ; uTco ; 1      ; M9K_X15_Y4_N0     ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|blk_mem_gen_1:blk_mem_gen_1_inst|altsyncram:altsyncram_component|altsyncram_arr3:auto_generated|q_a[1] ;
+;   -0.230 ;   0.053  ; RR ; CELL ; 1      ; M9K_X15_Y4_N0     ; rx_dds_inst|dds_ctrl_inst|blk_mem_gen_0_inst|altsyncram_component|auto_generated|ram_block1a0|portadataout[9]                                    ;
+;   0.620  ;   0.850  ; RR ; IC   ; 1      ; LCCOMB_X14_Y4_N22 ; rx_dds_inst|dds_ctrl_inst|dac_data~2|datad                                                                                                       ;
+;   0.797  ;   0.177  ; RR ; CELL ; 1      ; LCCOMB_X14_Y4_N22 ; rx_dds_inst|dds_ctrl_inst|dac_data~2|combout                                                                                                     ;
+;   2.483  ;   1.686  ; RR ; IC   ; 1      ; IOOBUF_X0_Y7_N2   ; dac_data[1]~output|i                                                                                                                             ;
+;   7.001  ;   4.518  ; RR ; CELL ; 1      ; IOOBUF_X0_Y7_N2   ; dac_data[1]~output|o                                                                                                                             ;
+;   7.001  ;   0.000  ; RR ; CELL ; 0      ; PIN_31            ; dac_data[1]                                                                                                                                      ;
++----------+----------+----+------+--------+-------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                        ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+; Total    ; Incr     ; RF ; Type ; Fanout ; Location         ; Element                                                                                     ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+; 8.000    ; 8.000    ;    ;      ;        ;                  ; latch edge time                                                                             ;
+; 3.074    ; -4.926   ;    ;      ;        ;                  ; clock path                                                                                  ;
+;   8.000  ;   0.000  ;    ;      ;        ;                  ; source latency                                                                              ;
+;   8.000  ;   0.000  ;    ;      ; 1      ; PIN_23           ; sys_clk                                                                                     ;
+;   8.000  ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X0_Y11_N8 ; sys_clk~input|i                                                                             ;
+;   8.766  ;   0.766  ; RR ; CELL ; 1      ; IOIBUF_X0_Y11_N8 ; sys_clk~input|o                                                                             ;
+;   11.009 ;   2.243  ; RR ; IC   ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|inclk[0]                     ;
+;   4.193  ;   -6.816 ; RR ; COMP ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|observablevcoout             ;
+;   4.193  ;   0.000  ; RR ; CELL ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|clk[0]                       ;
+;   6.439  ;   2.246  ; RR ; IC   ; 1      ; CLKCTRL_G3       ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|inclk[0] ;
+;   6.439  ;   0.000  ; RR ; CELL ; 406    ; CLKCTRL_G3       ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|outclk   ;
+;   7.332  ;   0.893  ; RR ; IC   ; 1      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|inclk[0]                                    ;
+;   2.588  ;   -4.744 ; RR ; COMP ; 3      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|observablevcoout                            ;
+;   2.588  ;   0.000  ; RR ; CELL ; 1      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|clk[0]                                      ;
+;   3.074  ;   0.486  ;    ;      ;        ;                  ; clock pessimism removed                                                                     ;
+; 3.054    ; -0.020   ;    ;      ;        ;                  ; clock uncertainty                                                                           ;
+; 1.054    ; -2.000   ; R  ; oExt ; 0      ; PIN_31           ; dac_data[1]                                                                                 ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #3: Setup slack is -5.562 (VIOLATED)
+===============================================================================
++-----------------------------------------------------------------------------+
+; Path Summary                                                                ;
++--------------------+--------------------------------------------------------+
+; Property           ; Value                                                  ;
++--------------------+--------------------------------------------------------+
+; From Node          ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|balance_1    ;
+; To Node            ; dac_data[1]                                            ;
+; Launch Clock       ; clock_inst|altpll_component|auto_generated|pll1|clk[0] ;
+; Latch Clock        ; clock_inst|altpll_component|auto_generated|pll1|clk[0] ;
+; Data Arrival Time  ; 6.616                                                  ;
+; Data Required Time ; 1.054                                                  ;
+; Slack              ; -5.562 (VIOLATED)                                      ;
++--------------------+--------------------------------------------------------+
+
++--------------------------------------------------------------------------------------+
+; Statistics                                                                           ;
++------------------------+--------+-------+-------------+------------+--------+--------+
+; Property               ; Value  ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++------------------------+--------+-------+-------------+------------+--------+--------+
+; Setup Relationship     ; 8.000  ;       ;             ;            ;        ;        ;
+; Clock Skew             ; -3.963 ;       ;             ;            ;        ;        ;
+; Data Delay             ; 7.579  ;       ;             ;            ;        ;        ;
+; Number of Logic Levels ;        ; 2     ;             ;            ;        ;        ;
+; Physical Delays        ;        ;       ;             ;            ;        ;        ;
+;  Arrival Path          ;        ;       ;             ;            ;        ;        ;
+;   Clock                ;        ;       ;             ;            ;        ;        ;
+;    IC                  ;        ; 6     ; 8.902       ; 86         ; 0.000  ; 2.340  ;
+;    Cell                ;        ; 6     ; 1.433       ; 13         ; 0.000  ; 0.766  ;
+;    PLL Compensation    ;        ; 2     ; -11.298     ; 0          ; -6.664 ; -4.634 ;
+;   Data                 ;        ;       ;             ;            ;        ;        ;
+;    IC                  ;        ; 3     ; 2.296       ; 30         ; 0.292  ; 1.686  ;
+;    Cell                ;        ; 5     ; 5.022       ; 66         ; 0.000  ; 4.518  ;
+;    uTco                ;        ; 1     ; 0.261       ; 3          ; 0.261  ; 0.261  ;
+;  Required Path         ;        ;       ;             ;            ;        ;        ;
+;   Clock                ;        ;       ;             ;            ;        ;        ;
+;    IC                  ;        ; 4     ; 5.382       ; 87         ; 0.000  ; 2.246  ;
+;    Cell                ;        ; 4     ; 0.766       ; 12         ; 0.000  ; 0.766  ;
+;    PLL Compensation    ;        ; 2     ; -11.560     ; 0          ; -6.816 ; -4.744 ;
++------------------------+--------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                          ;
++----------+----------+----+------+--------+-------------------+---------------------------------------------------------------------------------------------+
+; Total    ; Incr     ; RF ; Type ; Fanout ; Location          ; Element                                                                                     ;
++----------+----------+----+------+--------+-------------------+---------------------------------------------------------------------------------------------+
+; 0.000    ; 0.000    ;    ;      ;        ;                   ; launch edge time                                                                            ;
+; -0.963   ; -0.963   ;    ;      ;        ;                   ; clock path                                                                                  ;
+;   0.000  ;   0.000  ;    ;      ;        ;                   ; source latency                                                                              ;
+;   0.000  ;   0.000  ;    ;      ; 1      ; PIN_23            ; sys_clk                                                                                     ;
+;   0.000  ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X0_Y11_N8  ; sys_clk~input|i                                                                             ;
+;   0.766  ;   0.766  ; RR ; CELL ; 1      ; IOIBUF_X0_Y11_N8  ; sys_clk~input|o                                                                             ;
+;   3.102  ;   2.336  ; RR ; IC   ; 1      ; PLL_1             ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|inclk[0]                     ;
+;   -3.562 ;   -6.664 ; RR ; COMP ; 1      ; PLL_1             ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|observablevcoout             ;
+;   -3.562 ;   0.000  ; RR ; CELL ; 1      ; PLL_1             ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|clk[0]                       ;
+;   -1.222 ;   2.340  ; RR ; IC   ; 1      ; CLKCTRL_G3        ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|inclk[0] ;
+;   -1.222 ;   0.000  ; RR ; CELL ; 406    ; CLKCTRL_G3        ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|outclk   ;
+;   -0.292 ;   0.930  ; RR ; IC   ; 1      ; PLL_2             ; clock_inst|altpll_component|auto_generated|pll1|inclk[0]                                    ;
+;   -4.926 ;   -4.634 ; RR ; COMP ; 3      ; PLL_2             ; clock_inst|altpll_component|auto_generated|pll1|observablevcoout                            ;
+;   -4.926 ;   0.000  ; RR ; CELL ; 1      ; PLL_2             ; clock_inst|altpll_component|auto_generated|pll1|clk[0]                                      ;
+;   -2.588 ;   2.338  ; RR ; IC   ; 1      ; CLKCTRL_G8        ; clock_inst|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|inclk[0]                ;
+;   -2.588 ;   0.000  ; RR ; CELL ; 189    ; CLKCTRL_G8        ; clock_inst|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|outclk                  ;
+;   -1.630 ;   0.958  ; RR ; IC   ; 1      ; FF_X14_Y4_N7      ; rx_dds_inst|dds_ctrl_inst|balance_1|clk                                                     ;
+;   -0.963 ;   0.667  ; RR ; CELL ; 1      ; FF_X14_Y4_N7      ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|balance_1                                         ;
+; 6.616    ; 7.579    ;    ;      ;        ;                   ; data path                                                                                   ;
+;   -0.702 ;   0.261  ;    ; uTco ; 1      ; FF_X14_Y4_N7      ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|balance_1                                         ;
+;   -0.702 ;   0.000  ; RR ; CELL ; 2      ; FF_X14_Y4_N7      ; rx_dds_inst|dds_ctrl_inst|balance_1|q                                                       ;
+;   -0.384 ;   0.318  ; RR ; IC   ; 1      ; LCCOMB_X14_Y4_N4  ; rx_dds_inst|dds_ctrl_inst|dac_data~0|datad                                                  ;
+;   -0.207 ;   0.177  ; RR ; CELL ; 8      ; LCCOMB_X14_Y4_N4  ; rx_dds_inst|dds_ctrl_inst|dac_data~0|combout                                                ;
+;   0.085  ;   0.292  ; RR ; IC   ; 1      ; LCCOMB_X14_Y4_N22 ; rx_dds_inst|dds_ctrl_inst|dac_data~2|datac                                                  ;
+;   0.412  ;   0.327  ; RR ; CELL ; 1      ; LCCOMB_X14_Y4_N22 ; rx_dds_inst|dds_ctrl_inst|dac_data~2|combout                                                ;
+;   2.098  ;   1.686  ; RR ; IC   ; 1      ; IOOBUF_X0_Y7_N2   ; dac_data[1]~output|i                                                                        ;
+;   6.616  ;   4.518  ; RR ; CELL ; 1      ; IOOBUF_X0_Y7_N2   ; dac_data[1]~output|o                                                                        ;
+;   6.616  ;   0.000  ; RR ; CELL ; 0      ; PIN_31            ; dac_data[1]                                                                                 ;
++----------+----------+----+------+--------+-------------------+---------------------------------------------------------------------------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                        ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+; Total    ; Incr     ; RF ; Type ; Fanout ; Location         ; Element                                                                                     ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+; 8.000    ; 8.000    ;    ;      ;        ;                  ; latch edge time                                                                             ;
+; 3.074    ; -4.926   ;    ;      ;        ;                  ; clock path                                                                                  ;
+;   8.000  ;   0.000  ;    ;      ;        ;                  ; source latency                                                                              ;
+;   8.000  ;   0.000  ;    ;      ; 1      ; PIN_23           ; sys_clk                                                                                     ;
+;   8.000  ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X0_Y11_N8 ; sys_clk~input|i                                                                             ;
+;   8.766  ;   0.766  ; RR ; CELL ; 1      ; IOIBUF_X0_Y11_N8 ; sys_clk~input|o                                                                             ;
+;   11.009 ;   2.243  ; RR ; IC   ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|inclk[0]                     ;
+;   4.193  ;   -6.816 ; RR ; COMP ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|observablevcoout             ;
+;   4.193  ;   0.000  ; RR ; CELL ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|clk[0]                       ;
+;   6.439  ;   2.246  ; RR ; IC   ; 1      ; CLKCTRL_G3       ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|inclk[0] ;
+;   6.439  ;   0.000  ; RR ; CELL ; 406    ; CLKCTRL_G3       ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|outclk   ;
+;   7.332  ;   0.893  ; RR ; IC   ; 1      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|inclk[0]                                    ;
+;   2.588  ;   -4.744 ; RR ; COMP ; 3      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|observablevcoout                            ;
+;   2.588  ;   0.000  ; RR ; CELL ; 1      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|clk[0]                                      ;
+;   3.074  ;   0.486  ;    ;      ;        ;                  ; clock pessimism removed                                                                     ;
+; 3.054    ; -0.020   ;    ;      ;        ;                  ; clock uncertainty                                                                           ;
+; 1.054    ; -2.000   ; R  ; oExt ; 0      ; PIN_31           ; dac_data[1]                                                                                 ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #4: Setup slack is -5.529 (VIOLATED)
+===============================================================================
++-----------------------------------------------------------------------------+
+; Path Summary                                                                ;
++--------------------+--------------------------------------------------------+
+; Property           ; Value                                                  ;
++--------------------+--------------------------------------------------------+
+; From Node          ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|balance_2    ;
+; To Node            ; dac_data[1]                                            ;
+; Launch Clock       ; clock_inst|altpll_component|auto_generated|pll1|clk[0] ;
+; Latch Clock        ; clock_inst|altpll_component|auto_generated|pll1|clk[0] ;
+; Data Arrival Time  ; 6.583                                                  ;
+; Data Required Time ; 1.054                                                  ;
+; Slack              ; -5.529 (VIOLATED)                                      ;
++--------------------+--------------------------------------------------------+
+
++--------------------------------------------------------------------------------------+
+; Statistics                                                                           ;
++------------------------+--------+-------+-------------+------------+--------+--------+
+; Property               ; Value  ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++------------------------+--------+-------+-------------+------------+--------+--------+
+; Setup Relationship     ; 8.000  ;       ;             ;            ;        ;        ;
+; Clock Skew             ; -3.963 ;       ;             ;            ;        ;        ;
+; Data Delay             ; 7.546  ;       ;             ;            ;        ;        ;
+; Number of Logic Levels ;        ; 2     ;             ;            ;        ;        ;
+; Physical Delays        ;        ;       ;             ;            ;        ;        ;
+;  Arrival Path          ;        ;       ;             ;            ;        ;        ;
+;   Clock                ;        ;       ;             ;            ;        ;        ;
+;    IC                  ;        ; 6     ; 8.902       ; 86         ; 0.000  ; 2.340  ;
+;    Cell                ;        ; 6     ; 1.433       ; 13         ; 0.000  ; 0.766  ;
+;    PLL Compensation    ;        ; 2     ; -11.298     ; 0          ; -6.664 ; -4.634 ;
+;   Data                 ;        ;       ;             ;            ;        ;        ;
+;    IC                  ;        ; 3     ; 1.978       ; 26         ; 0.000  ; 1.686  ;
+;    Cell                ;        ; 5     ; 5.307       ; 70         ; 0.000  ; 4.518  ;
+;    uTco                ;        ; 1     ; 0.261       ; 3          ; 0.261  ; 0.261  ;
+;  Required Path         ;        ;       ;             ;            ;        ;        ;
+;   Clock                ;        ;       ;             ;            ;        ;        ;
+;    IC                  ;        ; 4     ; 5.382       ; 87         ; 0.000  ; 2.246  ;
+;    Cell                ;        ; 4     ; 0.766       ; 12         ; 0.000  ; 0.766  ;
+;    PLL Compensation    ;        ; 2     ; -11.560     ; 0          ; -6.816 ; -4.744 ;
++------------------------+--------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                          ;
++----------+----------+----+------+--------+-------------------+---------------------------------------------------------------------------------------------+
+; Total    ; Incr     ; RF ; Type ; Fanout ; Location          ; Element                                                                                     ;
++----------+----------+----+------+--------+-------------------+---------------------------------------------------------------------------------------------+
+; 0.000    ; 0.000    ;    ;      ;        ;                   ; launch edge time                                                                            ;
+; -0.963   ; -0.963   ;    ;      ;        ;                   ; clock path                                                                                  ;
+;   0.000  ;   0.000  ;    ;      ;        ;                   ; source latency                                                                              ;
+;   0.000  ;   0.000  ;    ;      ; 1      ; PIN_23            ; sys_clk                                                                                     ;
+;   0.000  ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X0_Y11_N8  ; sys_clk~input|i                                                                             ;
+;   0.766  ;   0.766  ; RR ; CELL ; 1      ; IOIBUF_X0_Y11_N8  ; sys_clk~input|o                                                                             ;
+;   3.102  ;   2.336  ; RR ; IC   ; 1      ; PLL_1             ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|inclk[0]                     ;
+;   -3.562 ;   -6.664 ; RR ; COMP ; 1      ; PLL_1             ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|observablevcoout             ;
+;   -3.562 ;   0.000  ; RR ; CELL ; 1      ; PLL_1             ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|clk[0]                       ;
+;   -1.222 ;   2.340  ; RR ; IC   ; 1      ; CLKCTRL_G3        ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|inclk[0] ;
+;   -1.222 ;   0.000  ; RR ; CELL ; 406    ; CLKCTRL_G3        ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|outclk   ;
+;   -0.292 ;   0.930  ; RR ; IC   ; 1      ; PLL_2             ; clock_inst|altpll_component|auto_generated|pll1|inclk[0]                                    ;
+;   -4.926 ;   -4.634 ; RR ; COMP ; 3      ; PLL_2             ; clock_inst|altpll_component|auto_generated|pll1|observablevcoout                            ;
+;   -4.926 ;   0.000  ; RR ; CELL ; 1      ; PLL_2             ; clock_inst|altpll_component|auto_generated|pll1|clk[0]                                      ;
+;   -2.588 ;   2.338  ; RR ; IC   ; 1      ; CLKCTRL_G8        ; clock_inst|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|inclk[0]                ;
+;   -2.588 ;   0.000  ; RR ; CELL ; 189    ; CLKCTRL_G8        ; clock_inst|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|outclk                  ;
+;   -1.630 ;   0.958  ; RR ; IC   ; 1      ; FF_X14_Y4_N5      ; rx_dds_inst|dds_ctrl_inst|balance_2|clk                                                     ;
+;   -0.963 ;   0.667  ; RR ; CELL ; 1      ; FF_X14_Y4_N5      ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|balance_2                                         ;
+; 6.583    ; 7.546    ;    ;      ;        ;                   ; data path                                                                                   ;
+;   -0.702 ;   0.261  ;    ; uTco ; 1      ; FF_X14_Y4_N5      ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|balance_2                                         ;
+;   -0.702 ;   0.000  ; RR ; CELL ; 1      ; FF_X14_Y4_N5      ; rx_dds_inst|dds_ctrl_inst|balance_2|q                                                       ;
+;   -0.702 ;   0.000  ; RR ; IC   ; 1      ; LCCOMB_X14_Y4_N4  ; rx_dds_inst|dds_ctrl_inst|dac_data~0|datac                                                  ;
+;   -0.240 ;   0.462  ; RR ; CELL ; 8      ; LCCOMB_X14_Y4_N4  ; rx_dds_inst|dds_ctrl_inst|dac_data~0|combout                                                ;
+;   0.052  ;   0.292  ; RR ; IC   ; 1      ; LCCOMB_X14_Y4_N22 ; rx_dds_inst|dds_ctrl_inst|dac_data~2|datac                                                  ;
+;   0.379  ;   0.327  ; RR ; CELL ; 1      ; LCCOMB_X14_Y4_N22 ; rx_dds_inst|dds_ctrl_inst|dac_data~2|combout                                                ;
+;   2.065  ;   1.686  ; RR ; IC   ; 1      ; IOOBUF_X0_Y7_N2   ; dac_data[1]~output|i                                                                        ;
+;   6.583  ;   4.518  ; RR ; CELL ; 1      ; IOOBUF_X0_Y7_N2   ; dac_data[1]~output|o                                                                        ;
+;   6.583  ;   0.000  ; RR ; CELL ; 0      ; PIN_31            ; dac_data[1]                                                                                 ;
++----------+----------+----+------+--------+-------------------+---------------------------------------------------------------------------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                        ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+; Total    ; Incr     ; RF ; Type ; Fanout ; Location         ; Element                                                                                     ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+; 8.000    ; 8.000    ;    ;      ;        ;                  ; latch edge time                                                                             ;
+; 3.074    ; -4.926   ;    ;      ;        ;                  ; clock path                                                                                  ;
+;   8.000  ;   0.000  ;    ;      ;        ;                  ; source latency                                                                              ;
+;   8.000  ;   0.000  ;    ;      ; 1      ; PIN_23           ; sys_clk                                                                                     ;
+;   8.000  ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X0_Y11_N8 ; sys_clk~input|i                                                                             ;
+;   8.766  ;   0.766  ; RR ; CELL ; 1      ; IOIBUF_X0_Y11_N8 ; sys_clk~input|o                                                                             ;
+;   11.009 ;   2.243  ; RR ; IC   ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|inclk[0]                     ;
+;   4.193  ;   -6.816 ; RR ; COMP ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|observablevcoout             ;
+;   4.193  ;   0.000  ; RR ; CELL ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|clk[0]                       ;
+;   6.439  ;   2.246  ; RR ; IC   ; 1      ; CLKCTRL_G3       ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|inclk[0] ;
+;   6.439  ;   0.000  ; RR ; CELL ; 406    ; CLKCTRL_G3       ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|outclk   ;
+;   7.332  ;   0.893  ; RR ; IC   ; 1      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|inclk[0]                                    ;
+;   2.588  ;   -4.744 ; RR ; COMP ; 3      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|observablevcoout                            ;
+;   2.588  ;   0.000  ; RR ; CELL ; 1      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|clk[0]                                      ;
+;   3.074  ;   0.486  ;    ;      ;        ;                  ; clock pessimism removed                                                                     ;
+; 3.054    ; -0.020   ;    ;      ;        ;                  ; clock uncertainty                                                                           ;
+; 1.054    ; -2.000   ; R  ; oExt ; 0      ; PIN_31           ; dac_data[1]                                                                                 ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #5: Setup slack is -5.457 (VIOLATED)
+===============================================================================
++----------------------------------------------------------------------------------------+
+; Path Summary                                                                           ;
++--------------------+-------------------------------------------------------------------+
+; Property           ; Value                                                             ;
++--------------------+-------------------------------------------------------------------+
+; From Node          ; clock_inst|altpll_component|auto_generated|pll1|clk[2]            ;
+; To Node            ; adc_clk_p                                                         ;
+; Launch Clock       ; clock_inst|altpll_component|auto_generated|pll1|clk[2] (INVERTED) ;
+; Latch Clock        ; clock_inst|altpll_component|auto_generated|pll1|clk[2]            ;
+; Data Arrival Time  ; 5.177                                                             ;
+; Data Required Time ; -0.280                                                            ;
+; Slack              ; -5.457 (VIOLATED)                                                 ;
++--------------------+-------------------------------------------------------------------+
+
++-------------------------------------------------------------------------------------+
+; Statistics                                                                          ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+; Property               ; Value ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+; Setup Relationship     ; 3.333 ;       ;             ;            ;        ;        ;
+; Clock Skew             ; 0.000 ;       ;             ;            ;        ;        ;
+; Data Delay             ; 6.770 ;       ;             ;            ;        ;        ;
+; Number of Logic Levels ;       ; 1     ;             ;            ;        ;        ;
+; Physical Delays        ;       ;       ;             ;            ;        ;        ;
+;  Arrival Path          ;       ;       ;             ;            ;        ;        ;
+;   Clock                ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 4     ; 5.606       ; 87         ; 0.000  ; 2.340  ;
+;    Cell                ;       ; 4     ; 0.766       ; 12         ; 0.000  ; 0.766  ;
+;    PLL Compensation    ;       ; 2     ; -11.298     ; 0          ; -6.664 ; -4.634 ;
+;   Data                 ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 2     ; 3.665       ; 54         ; 1.360  ; 2.305  ;
+;    Cell                ;       ; 3     ; 3.105       ; 45         ; 0.000  ; 3.105  ;
+;  Required Path         ;       ;       ;             ;            ;        ;        ;
+;   Clock                ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 4     ; 5.382       ; 87         ; 0.000  ; 2.246  ;
+;    Cell                ;       ; 4     ; 0.766       ; 12         ; 0.000  ; 0.766  ;
+;    PLL Compensation    ;       ; 2     ; -11.560     ; 0          ; -6.816 ; -4.744 ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                         ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+; Total    ; Incr     ; RF ; Type ; Fanout ; Location         ; Element                                                                                     ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+; 3.333    ; 3.333    ;    ;      ;        ;                  ; launch edge time                                                                            ;
+; -1.593   ; -4.926   ;    ;      ;        ;                  ; clock path                                                                                  ;
+;   3.333  ;   0.000  ;    ;      ;        ;                  ; source latency                                                                              ;
+;   3.333  ;   0.000  ;    ;      ; 1      ; PIN_23           ; sys_clk                                                                                     ;
+;   3.333  ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X0_Y11_N8 ; sys_clk~input|i                                                                             ;
+;   4.099  ;   0.766  ; RR ; CELL ; 1      ; IOIBUF_X0_Y11_N8 ; sys_clk~input|o                                                                             ;
+;   6.435  ;   2.336  ; RR ; IC   ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|inclk[0]                     ;
+;   -0.229 ;   -6.664 ; RR ; COMP ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|observablevcoout             ;
+;   -0.229 ;   0.000  ; RR ; CELL ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|clk[0]                       ;
+;   2.111  ;   2.340  ; RR ; IC   ; 1      ; CLKCTRL_G3       ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|inclk[0] ;
+;   2.111  ;   0.000  ; RR ; CELL ; 406    ; CLKCTRL_G3       ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|outclk   ;
+;   3.041  ;   0.930  ; RR ; IC   ; 1      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|inclk[0]                                    ;
+;   -1.593 ;   -4.634 ; RR ; COMP ; 3      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|observablevcoout                            ;
+;   -1.593 ;   0.000  ; RR ; CELL ; 1      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|clk[2]                                      ;
+; 5.177    ; 6.770    ;    ;      ;        ;                  ; data path                                                                                   ;
+;   0.712  ;   2.305  ; FF ; IC   ; 1      ; CLKCTRL_G7       ; clock_inst|altpll_component|auto_generated|wire_pll1_clk[2]~clkctrl|inclk[0]                ;
+;   0.712  ;   0.000  ; FF ; CELL ; 532    ; CLKCTRL_G7       ; clock_inst|altpll_component|auto_generated|wire_pll1_clk[2]~clkctrl|outclk                  ;
+;   2.072  ;   1.360  ; FF ; IC   ; 1      ; IOOBUF_X32_Y0_N9 ; adc_clk_p~output|i                                                                          ;
+;   5.177  ;   3.105  ; FF ; CELL ; 1      ; IOOBUF_X32_Y0_N9 ; adc_clk_p~output|o                                                                          ;
+;   5.177  ;   0.000  ; FF ; CELL ; 0      ; PIN_72           ; adc_clk_p                                                                                   ;
++----------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                       ;
++---------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+; Total   ; Incr     ; RF ; Type ; Fanout ; Location         ; Element                                                                                     ;
++---------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+; 6.666   ; 6.666    ;    ;      ;        ;                  ; latch edge time                                                                             ;
+; 1.740   ; -4.926   ;    ;      ;        ;                  ; clock path                                                                                  ;
+;   6.666 ;   0.000  ;    ;      ;        ;                  ; source latency                                                                              ;
+;   6.666 ;   0.000  ;    ;      ; 1      ; PIN_23           ; sys_clk                                                                                     ;
+;   6.666 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X0_Y11_N8 ; sys_clk~input|i                                                                             ;
+;   7.432 ;   0.766  ; RR ; CELL ; 1      ; IOIBUF_X0_Y11_N8 ; sys_clk~input|o                                                                             ;
+;   9.675 ;   2.243  ; RR ; IC   ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|inclk[0]                     ;
+;   2.859 ;   -6.816 ; RR ; COMP ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|observablevcoout             ;
+;   2.859 ;   0.000  ; RR ; CELL ; 1      ; PLL_1            ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|pll1|clk[0]                       ;
+;   5.105 ;   2.246  ; RR ; IC   ; 1      ; CLKCTRL_G3       ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|inclk[0] ;
+;   5.105 ;   0.000  ; RR ; CELL ; 406    ; CLKCTRL_G3       ; clock_and_reset|clk_wiz_0|altpll_component|auto_generated|wire_pll1_clk[0]~clkctrl|outclk   ;
+;   5.998 ;   0.893  ; RR ; IC   ; 1      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|inclk[0]                                    ;
+;   1.254 ;   -4.744 ; RR ; COMP ; 3      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|observablevcoout                            ;
+;   1.254 ;   0.000  ; RR ; CELL ; 1      ; PLL_2            ; clock_inst|altpll_component|auto_generated|pll1|clk[2]                                      ;
+;   1.740 ;   0.486  ;    ;      ;        ;                  ; clock pessimism removed                                                                     ;
+; 1.720   ; -0.020   ;    ;      ;        ;                  ; clock uncertainty                                                                           ;
+; -0.280  ; -2.000   ; F  ; oExt ; 0      ; PIN_72           ; adc_clk_p                                                                                   ;
++---------+----------+----+------+--------+------------------+---------------------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+

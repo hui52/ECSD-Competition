@@ -1,0 +1,494 @@
+Partition Merge report for wxwy4
+Tue Jan 13 10:38:18 2026
+Quartus II 64-Bit Version 13.1.0 Build 162 10/23/2013 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Partition Merge Summary
+  3. Partition Merge Netlist Types Used
+  4. Connections to In-System Debugging Instance "auto_signaltap_0"
+  5. Partition Merge Partition Statistics
+  6. Partition Merge Partition Pin Processing
+  7. Partition Merge Resource Usage Summary
+  8. Partition Merge RAM Summary
+  9. Partition Merge Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------+
+; Partition Merge Summary                                                          ;
++------------------------------------+---------------------------------------------+
+; Partition Merge Status             ; Successful - Tue Jan 13 10:38:18 2026       ;
+; Quartus II 64-Bit Version          ; 13.1.0 Build 162 10/23/2013 SJ Full Version ;
+; Revision Name                      ; wxwy4                                       ;
+; Top-level Entity Name              ; TOP_NEW                                     ;
+; Family                             ; Cyclone IV E                                ;
+; Total logic elements               ; 5,605                                       ;
+;     Total combinational functions  ; 4,391                                       ;
+;     Dedicated logic registers      ; 3,836                                       ;
+; Total registers                    ; 3836                                        ;
+; Total pins                         ; 33                                          ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 100,352                                     ;
+; Embedded Multiplier 9-bit elements ; 0                                           ;
+; Total PLLs                         ; 2                                           ;
++------------------------------------+---------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge Netlist Types Used                                                                                            ;
++--------------------------------+----------------+-------------------+------------------------+--------------------------------+
+; Partition Name                 ; Partition Type ; Netlist Type Used ; Netlist Type Requested ; Partition Contents             ;
++--------------------------------+----------------+-------------------+------------------------+--------------------------------+
+; Top                            ; User-created   ; Source File       ; Post-Fit               ;                                ;
+; sld_hub:auto_hub               ; Auto-generated ; Post-Synthesis    ; Post-Synthesis         ; sld_hub:auto_hub               ;
+; sld_signaltap:auto_signaltap_0 ; Auto-generated ; Post-Synthesis    ; Post-Synthesis         ; sld_signaltap:auto_signaltap_0 ;
+; hard_block:auto_generated_inst ; Auto-generated ; Source File       ; Source File            ; hard_block:auto_generated_inst ;
++--------------------------------+----------------+-------------------+------------------------+--------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Connections to In-System Debugging Instance "auto_signaltap_0"                                                                                                                             ;
++-------------------------+---------------+-----------+----------------+-------------------+---------------------------------------------------------------------------------------+---------+
+; Name                    ; Type          ; Status    ; Partition Name ; Netlist Type Used ; Actual Connection                                                                     ; Details ;
++-------------------------+---------------+-----------+----------------+-------------------+---------------------------------------------------------------------------------------+---------+
+; adc_clk_p               ; pre-synthesis ; connected ; Top            ; post-synthesis    ; clock:clock_inst|altpll:altpll_component|clock_altpll:auto_generated|wire_pll1_clk[2] ; N/A     ;
+; final_result_ch0[0]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch0[0]                                                                    ; N/A     ;
+; final_result_ch0[10]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                                                                   ; N/A     ;
+; final_result_ch0[11]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch0[1]                                                                    ; N/A     ;
+; final_result_ch0[1]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch0[1]                                                                    ; N/A     ;
+; final_result_ch0[2]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                                                                   ; N/A     ;
+; final_result_ch0[3]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch0[1]                                                                    ; N/A     ;
+; final_result_ch0[4]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch0[0]                                                                    ; N/A     ;
+; final_result_ch0[5]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch0[1]                                                                    ; N/A     ;
+; final_result_ch0[6]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                                                                   ; N/A     ;
+; final_result_ch0[7]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch0[1]                                                                    ; N/A     ;
+; final_result_ch0[8]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch0[1]~_wirecell                                                          ; N/A     ;
+; final_result_ch0[9]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch0[1]                                                                    ; N/A     ;
+; final_result_ch1[0]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch1[0]                                                                    ; N/A     ;
+; final_result_ch1[10]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                                                                   ; N/A     ;
+; final_result_ch1[11]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch1[0]                                                                    ; N/A     ;
+; final_result_ch1[1]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch1[1]                                                                    ; N/A     ;
+; final_result_ch1[2]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                                                                   ; N/A     ;
+; final_result_ch1[3]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch1[0]                                                                    ; N/A     ;
+; final_result_ch1[4]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch1[0]                                                                    ; N/A     ;
+; final_result_ch1[5]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch1[1]                                                                    ; N/A     ;
+; final_result_ch1[6]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; GND                                                                                   ; N/A     ;
+; final_result_ch1[7]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch1[0]                                                                    ; N/A     ;
+; final_result_ch1[8]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch1[0]                                                                    ; N/A     ;
+; final_result_ch1[9]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; VCC                                                                                   ; N/A     ;
+; final_result_ch2[0]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch2[0]                                                                    ; N/A     ;
+; final_result_ch2[10]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch2[2]                                                                    ; N/A     ;
+; final_result_ch2[11]    ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch2[2]                                                                    ; N/A     ;
+; final_result_ch2[1]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch2[0]                                                                    ; N/A     ;
+; final_result_ch2[2]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch2[2]                                                                    ; N/A     ;
+; final_result_ch2[3]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch2[2]                                                                    ; N/A     ;
+; final_result_ch2[4]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch2[0]                                                                    ; N/A     ;
+; final_result_ch2[5]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch2[0]                                                                    ; N/A     ;
+; final_result_ch2[6]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch2[2]                                                                    ; N/A     ;
+; final_result_ch2[7]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch2[2]                                                                    ; N/A     ;
+; final_result_ch2[8]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch2[2]~_wirecell                                                          ; N/A     ;
+; final_result_ch2[9]     ; pre-synthesis ; connected ; Top            ; post-synthesis    ; test_result_ch2[2]~_wirecell                                                          ; N/A     ;
+; lora_rxd                ; pre-synthesis ; connected ; Top            ; post-synthesis    ; lora_rxd                                                                              ; N/A     ;
+; lora_rxd                ; pre-synthesis ; connected ; Top            ; post-synthesis    ; lora_rxd                                                                              ; N/A     ;
+; lora_txd                ; pre-synthesis ; connected ; Top            ; post-synthesis    ; lora_send:lora_send_inst|uart_tx:uart_tx_inst|uart_txd                                ; N/A     ;
+; rx_dds:rx_dds_inst|done ; pre-synthesis ; connected ; Top            ; post-synthesis    ; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|avoid                                       ; N/A     ;
+; uart_txd                ; pre-synthesis ; connected ; Top            ; post-synthesis    ; top:top_inst|uart_tx:uart_tx|uart_txd                                                 ; N/A     ;
++-------------------------+---------------+-----------+----------------+-------------------+---------------------------------------------------------------------------------------+---------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge Partition Statistics                                                                                                     ;
++---------------------------------------------+-------+------------------+--------------------------------+--------------------------------+
+; Statistic                                   ; Top   ; sld_hub:auto_hub ; sld_signaltap:auto_signaltap_0 ; hard_block:auto_generated_inst ;
++---------------------------------------------+-------+------------------+--------------------------------+--------------------------------+
+; Estimated Total logic elements              ; 4755  ; 147              ; 707                            ; 0                              ;
+;                                             ;       ;                  ;                                ;                                ;
+; Total combinational functions               ; 3893  ; 121              ; 377                            ; 0                              ;
+; Logic element usage by number of LUT inputs ;       ;                  ;                                ;                                ;
+;     -- 4 input functions                    ; 1125  ; 49               ; 105                            ; 0                              ;
+;     -- 3 input functions                    ; 1852  ; 37               ; 143                            ; 0                              ;
+;     -- <=2 input functions                  ; 916   ; 35               ; 129                            ; 0                              ;
+;                                             ;       ;                  ;                                ;                                ;
+; Logic elements by mode                      ;       ;                  ;                                ;                                ;
+;     -- normal mode                          ; 1911  ; 113              ; 293                            ; 0                              ;
+;     -- arithmetic mode                      ; 1982  ; 8                ; 84                             ; 0                              ;
+;                                             ;       ;                  ;                                ;                                ;
+; Total registers                             ; 3150  ; 90               ; 596                            ; 0                              ;
+;     -- Dedicated logic registers            ; 3150  ; 90               ; 596                            ; 0                              ;
+;     -- I/O registers                        ; 0     ; 0                ; 0                              ; 0                              ;
+;                                             ;       ;                  ;                                ;                                ;
+; Virtual pins                                ; 0     ; 0                ; 0                              ; 0                              ;
+; I/O pins                                    ; 33    ; 0                ; 0                              ; 0                              ;
+; Embedded Multiplier 9-bit elements          ; 0     ; 0                ; 0                              ; 0                              ;
+; Total memory bits                           ; 18432 ; 0                ; 81920                          ; 0                              ;
+; Total RAM block bits                        ; 0     ; 0                ; 0                              ; 0                              ;
+; JTAG                                        ; 1     ; 0                ; 0                              ; 0                              ;
+; PLL                                         ; 0     ; 0                ; 0                              ; 2                              ;
+;                                             ;       ;                  ;                                ;                                ;
+; Connections                                 ;       ;                  ;                                ;                                ;
+;     -- Input Connections                    ; 3190  ; 133              ; 905                            ; 1                              ;
+;     -- Registered Input Connections         ; 3171  ; 101              ; 664                            ; 0                              ;
+;     -- Output Connections                   ; 459   ; 193              ; 1                              ; 3576                           ;
+;     -- Registered Output Connections        ; 29    ; 192              ; 0                              ; 0                              ;
+;                                             ;       ;                  ;                                ;                                ;
+; Internal Connections                        ;       ;                  ;                                ;                                ;
+;     -- Total Connections                    ; 21992 ; 859              ; 3985                           ; 3580                           ;
+;     -- Registered Connections               ; 13608 ; 635              ; 2668                           ; 0                              ;
+;                                             ;       ;                  ;                                ;                                ;
+; External Connections                        ;       ;                  ;                                ;                                ;
+;     -- Top                                  ; 0     ; 123              ; 336                            ; 3190                           ;
+;     -- sld_hub:auto_hub                     ; 123   ; 20               ; 183                            ; 0                              ;
+;     -- sld_signaltap:auto_signaltap_0       ; 336   ; 183              ; 0                              ; 387                            ;
+;     -- hard_block:auto_generated_inst       ; 3190  ; 0                ; 387                            ; 0                              ;
+;                                             ;       ;                  ;                                ;                                ;
+; Partition Interface                         ;       ;                  ;                                ;                                ;
+;     -- Input Ports                          ; 18    ; 21               ; 100                            ; 1                              ;
+;     -- Output Ports                         ; 56    ; 39               ; 53                             ; 5                              ;
+;     -- Bidir Ports                          ; 0     ; 0                ; 0                              ; 0                              ;
+;                                             ;       ;                  ;                                ;                                ;
+; Registered Ports                            ;       ;                  ;                                ;                                ;
+;     -- Registered Input Ports               ; 0     ; 4                ; 46                             ; 0                              ;
+;     -- Registered Output Ports              ; 0     ; 28               ; 42                             ; 0                              ;
+;                                             ;       ;                  ;                                ;                                ;
+; Port Connectivity                           ;       ;                  ;                                ;                                ;
+;     -- Input Ports driven by GND            ; 0     ; 1                ; 6                              ; 0                              ;
+;     -- Output Ports driven by GND           ; 0     ; 1                ; 0                              ; 0                              ;
+;     -- Input Ports driven by VCC            ; 0     ; 0                ; 1                              ; 0                              ;
+;     -- Output Ports driven by VCC           ; 0     ; 0                ; 0                              ; 0                              ;
+;     -- Input Ports with no Source           ; 0     ; 1                ; 35                             ; 0                              ;
+;     -- Output Ports with no Source          ; 0     ; 0                ; 0                              ; 0                              ;
+;     -- Input Ports with no Fanout           ; 0     ; 2                ; 40                             ; 0                              ;
+;     -- Output Ports with no Fanout          ; 0     ; 15               ; 42                             ; 0                              ;
++---------------------------------------------+-------+------------------+--------------------------------+--------------------------------+
+Note: Resource usage numbers presented for Partitions containing post-synthesis logic are estimates.  For Partitions containing post-fit logic, resource usage numbers are accurate based on previous placement information.  Actual Fitter results may vary depending on current Fitter Preservation Level assignments.
+
+
++----------------------------------------------------------------------------------------+
+; Partition Merge Partition Pin Processing                                               ;
++-----------------------------------+-----------+---------------+----------+-------------+
+; Name                              ; Partition ; Type          ; Location ; Status      ;
++-----------------------------------+-----------+---------------+----------+-------------+
+; adc_clk_p                         ; Top       ; Output Port   ; n/a      ;             ;
+;     -- adc_clk_p                  ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- adc_clk_p~output           ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; adc_data[0]                       ; Top       ; Input Port    ; n/a      ;             ;
+;     -- adc_data[0]                ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- adc_data[0]~input          ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; adc_data[10]                      ; Top       ; Input Port    ; n/a      ;             ;
+;     -- adc_data[10]               ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- adc_data[10]~input         ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; adc_data[11]                      ; Top       ; Input Port    ; n/a      ;             ;
+;     -- adc_data[11]               ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- adc_data[11]~input         ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; adc_data[1]                       ; Top       ; Input Port    ; n/a      ;             ;
+;     -- adc_data[1]                ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- adc_data[1]~input          ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; adc_data[2]                       ; Top       ; Input Port    ; n/a      ;             ;
+;     -- adc_data[2]                ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- adc_data[2]~input          ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; adc_data[3]                       ; Top       ; Input Port    ; n/a      ;             ;
+;     -- adc_data[3]                ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- adc_data[3]~input          ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; adc_data[4]                       ; Top       ; Input Port    ; n/a      ;             ;
+;     -- adc_data[4]                ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- adc_data[4]~input          ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; adc_data[5]                       ; Top       ; Input Port    ; n/a      ;             ;
+;     -- adc_data[5]                ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- adc_data[5]~input          ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; adc_data[6]                       ; Top       ; Input Port    ; n/a      ;             ;
+;     -- adc_data[6]                ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- adc_data[6]~input          ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; adc_data[7]                       ; Top       ; Input Port    ; n/a      ;             ;
+;     -- adc_data[7]                ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- adc_data[7]~input          ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; adc_data[8]                       ; Top       ; Input Port    ; n/a      ;             ;
+;     -- adc_data[8]                ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- adc_data[8]~input          ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; adc_data[9]                       ; Top       ; Input Port    ; n/a      ;             ;
+;     -- adc_data[9]                ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- adc_data[9]~input          ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; adc_oe                            ; Top       ; Output Port   ; n/a      ;             ;
+;     -- adc_oe                     ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- adc_oe~output              ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; adc_shdn                          ; Top       ; Output Port   ; n/a      ;             ;
+;     -- adc_shdn                   ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- adc_shdn~output            ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; altera_reserved_tck               ; Top       ; Input Port    ; n/a      ;             ;
+;     -- altera_reserved_tck        ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- altera_reserved_tck~input  ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; altera_reserved_tdi               ; Top       ; Input Port    ; n/a      ;             ;
+;     -- altera_reserved_tdi        ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- altera_reserved_tdi~input  ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; altera_reserved_tdo               ; Top       ; Output Port   ; n/a      ;             ;
+;     -- altera_reserved_tdo        ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- altera_reserved_tdo~output ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; altera_reserved_tms               ; Top       ; Input Port    ; n/a      ;             ;
+;     -- altera_reserved_tms        ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- altera_reserved_tms~input  ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; channel_sel[0]                    ; Top       ; Output Port   ; n/a      ;             ;
+;     -- channel_sel[0]             ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- channel_sel[0]~output      ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; channel_sel[1]                    ; Top       ; Output Port   ; n/a      ;             ;
+;     -- channel_sel[1]             ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- channel_sel[1]~output      ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; channel_sel[2]                    ; Top       ; Output Port   ; n/a      ;             ;
+;     -- channel_sel[2]             ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- channel_sel[2]~output      ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; dac_clk                           ; Top       ; Output Port   ; n/a      ;             ;
+;     -- dac_clk                    ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- dac_clk~output             ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; dac_data[0]                       ; Top       ; Output Port   ; n/a      ;             ;
+;     -- dac_data[0]                ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- dac_data[0]~output         ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; dac_data[1]                       ; Top       ; Output Port   ; n/a      ;             ;
+;     -- dac_data[1]                ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- dac_data[1]~output         ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; dac_data[2]                       ; Top       ; Output Port   ; n/a      ;             ;
+;     -- dac_data[2]                ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- dac_data[2]~output         ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; dac_data[3]                       ; Top       ; Output Port   ; n/a      ;             ;
+;     -- dac_data[3]                ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- dac_data[3]~output         ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; dac_data[4]                       ; Top       ; Output Port   ; n/a      ;             ;
+;     -- dac_data[4]                ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- dac_data[4]~output         ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; dac_data[5]                       ; Top       ; Output Port   ; n/a      ;             ;
+;     -- dac_data[5]                ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- dac_data[5]~output         ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; dac_data[6]                       ; Top       ; Output Port   ; n/a      ;             ;
+;     -- dac_data[6]                ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- dac_data[6]~output         ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; dac_data[7]                       ; Top       ; Output Port   ; n/a      ;             ;
+;     -- dac_data[7]                ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- dac_data[7]~output         ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; dac_sleep                         ; Top       ; Output Port   ; n/a      ;             ;
+;     -- dac_sleep                  ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- dac_sleep~output           ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; lora_rxd                          ; Top       ; Input Port    ; n/a      ;             ;
+;     -- lora_rxd                   ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- lora_rxd~input             ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; lora_txd                          ; Top       ; Output Port   ; n/a      ;             ;
+;     -- lora_txd                   ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- lora_txd~output            ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch0_0_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch0_10_   ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch0_11_   ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch0_1_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch0_2_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch0_3_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch0_4_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch0_5_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch0_6_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch0_7_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch0_8_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch0_9_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch1_0_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch1_10_   ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch1_11_   ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch1_1_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch1_2_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch1_3_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch1_4_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch1_5_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch1_6_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch1_7_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch1_8_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch1_9_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch2_0_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch2_10_   ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch2_11_   ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch2_1_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch2_2_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch2_3_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch2_4_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch2_5_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch2_6_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch2_7_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch2_8_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.final_result_ch2_9_    ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; pre_syn.bp.rx_dds_inst_done       ; Top       ; Output Port   ; n/a      ;             ;
+;                                   ;           ;               ;          ;             ;
+; sys_clk                           ; Top       ; Input Port    ; n/a      ;             ;
+;     -- sys_clk                    ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- sys_clk~input              ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; uart_rxd                          ; Top       ; Input Port    ; n/a      ;             ;
+;     -- uart_rxd                   ; Top       ; Input Pad     ; Unplaced ; Synthesized ;
+;     -- uart_rxd~input             ; Top       ; Input Buffer  ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
+; uart_txd                          ; Top       ; Output Port   ; n/a      ;             ;
+;     -- uart_txd                   ; Top       ; Output Pad    ; Unplaced ; Synthesized ;
+;     -- uart_txd~output            ; Top       ; Output Buffer ; Unplaced ; Synthesized ;
+;                                   ;           ;               ;          ;             ;
++-----------------------------------+-----------+---------------+----------+-------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge Resource Usage Summary                                                                                              ;
++---------------------------------------------+---------------------------------------------------------------------------------------+
+; Resource                                    ; Usage                                                                                 ;
++---------------------------------------------+---------------------------------------------------------------------------------------+
+; Estimated Total logic elements              ; 5,605                                                                                 ;
+;                                             ;                                                                                       ;
+; Total combinational functions               ; 4391                                                                                  ;
+; Logic element usage by number of LUT inputs ;                                                                                       ;
+;     -- 4 input functions                    ; 1279                                                                                  ;
+;     -- 3 input functions                    ; 2032                                                                                  ;
+;     -- <=2 input functions                  ; 1080                                                                                  ;
+;                                             ;                                                                                       ;
+; Logic elements by mode                      ;                                                                                       ;
+;     -- normal mode                          ; 2317                                                                                  ;
+;     -- arithmetic mode                      ; 2074                                                                                  ;
+;                                             ;                                                                                       ;
+; Total registers                             ; 3836                                                                                  ;
+;     -- Dedicated logic registers            ; 3836                                                                                  ;
+;     -- I/O registers                        ; 0                                                                                     ;
+;                                             ;                                                                                       ;
+; I/O pins                                    ; 33                                                                                    ;
+; Total memory bits                           ; 100352                                                                                ;
+; Embedded Multiplier 9-bit elements          ; 0                                                                                     ;
+; Total PLLs                                  ; 2                                                                                     ;
+;     -- PLLs                                 ; 2                                                                                     ;
+;                                             ;                                                                                       ;
+; Maximum fan-out node                        ; clock:clock_inst|altpll:altpll_component|clock_altpll:auto_generated|wire_pll1_clk[0] ;
+; Maximum fan-out                             ; 3049                                                                                  ;
+; Total fan-out                               ; 26115                                                                                 ;
+; Average fan-out                             ; 3.12                                                                                  ;
++---------------------------------------------+---------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge RAM Summary                                                                                                                                                                                                                                                                                                ;
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+----------------------+
+; Name                                                                                                                                                                                                  ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size  ; MIF                  ;
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+----------------------+
+; rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|blk_mem_gen_0:blk_mem_gen_0_inst|altsyncram:altsyncram_component|altsyncram_a0a1:auto_generated|ALTSYNCRAM                                                  ; AUTO ; ROM              ; 256          ; 8            ; --           ; --           ; 2048  ; dds_256x16b_wave.mif ;
+; sld_signaltap:auto_signaltap_0|sld_signaltap_impl:sld_signaltap_body|sld_signaltap_implb:sld_signaltap_body|altsyncram:\stp_non_zero_ram_gen:stp_buffer_ram|altsyncram_u024:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 2048         ; 40           ; 2048         ; 40           ; 81920 ; None                 ;
+; top:top_inst|uart_send:uart_send|fifo_w8xd128:fifo_w8xd128|scfifo:scfifo_component|scfifo_kl31:auto_generated|a_dpfifo_7d31:dpfifo|dpram_e811:FIFOram|altsyncram_e3k1:altsyncram1|ALTSYNCRAM          ; AUTO ; Simple Dual Port ; 2048         ; 8            ; 2048         ; 8            ; 16384 ; None                 ;
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+----------------------+
+
+
++--------------------------+
+; Partition Merge Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Partition Merge
+    Info: Version 13.1.0 Build 162 10/23/2013 SJ Full Version
+    Info: Processing started: Tue Jan 13 10:38:16 2026
+Info: Command: quartus_cdb --read_settings_files=off --write_settings_files=off wxwy4 -c wxwy4 --merge=on
+Warning (35010): Previously generated Fitter netlist for partition "Top" is older than current Synthesis netlist -- using the current Synthesis netlist instead to ensure that the latest source changes are included
+    Info (35011): Set the option to Ignore source file changes to force the Quartus II software to always use a previously generated Fitter netlist
+Info (35007): Using synthesis netlist for partition "Top"
+Info (35007): Using synthesis netlist for partition "sld_hub:auto_hub"
+Info (35007): Using synthesis netlist for partition "sld_signaltap:auto_signaltap_0"
+Info (35024): Succesfully connected in-system debug instance "auto_signaltap_0" to all 42 required data inputs, trigger inputs, acquisition clocks, and dynamic pins
+Info (35002): Resolved and merged 3 partition(s)
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 2 node(s), including 0 DDIO, 2 PLL, 0 transceiver and 0 LCELL
+Warning (15899): PLL "clock:clock_inst|altpll:altpll_component|clock_altpll:auto_generated|pll1" has parameters clk3_multiply_by and clk3_divide_by specified but port CLK[3] is not connected
+Info (21057): Implemented 5758 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 18 input pins
+    Info (21059): Implemented 19 output pins
+    Info (21061): Implemented 5662 logic cells
+    Info (21064): Implemented 56 RAM segments
+    Info (21065): Implemented 2 PLLs
+Info: Quartus II 64-Bit Partition Merge was successful. 0 errors, 2 warnings
+    Info: Peak virtual memory: 4671 megabytes
+    Info: Processing ended: Tue Jan 13 10:38:18 2026
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:02
+
+

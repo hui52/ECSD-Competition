@@ -1,0 +1,186 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 1991-2013 Altera Corporation
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and its AMPP partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, Altera MegaCore Function License 
+# Agreement, or other applicable license agreement, including, 
+# without limitation, that your use is for the sole purpose of 
+# programming logic devices manufactured by Altera and sold by 
+# Altera or its authorized distributors.  Please refer to the 
+# applicable agreement for further details.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus II 64-Bit
+# Version 13.1.0 Build 162 10/23/2013 SJ Full Version
+# Date created = 10:45:05  May 28, 2025
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		wxwy4_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Altera recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus II software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE6E22C8
+set_global_assignment -name TOP_LEVEL_ENTITY TOP_NEW
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 13.1
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "10:45:05  MAY 28, 2025"
+set_global_assignment -name LAST_QUARTUS_VERSION 13.1
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name DEVICE_FILTER_PIN_COUNT 144
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name EDA_SIMULATION_TOOL "ModelSim (Verilog)"
+set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
+set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name ENABLE_SIGNALTAP ON
+set_global_assignment -name USE_SIGNALTAP_FILE rtl/stp1.stp
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "2.5 V"
+set_location_assignment PIN_23 -to sys_clk
+set_location_assignment PIN_127 -to dac_clk
+set_location_assignment PIN_115 -to dac_data[7]
+set_location_assignment PIN_114 -to dac_data[6]
+set_location_assignment PIN_113 -to dac_data[5]
+set_location_assignment PIN_112 -to dac_data[4]
+set_location_assignment PIN_111 -to dac_data[3]
+set_location_assignment PIN_110 -to dac_data[2]
+set_location_assignment PIN_106 -to dac_data[1]
+set_location_assignment PIN_105 -to dac_data[0]
+set_location_assignment PIN_125 -to dac_sleep
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_location_assignment PIN_72 -to adc_clk_p
+set_location_assignment PIN_42 -to adc_data[11]
+set_location_assignment PIN_43 -to adc_data[10]
+set_location_assignment PIN_46 -to adc_data[9]
+set_location_assignment PIN_49 -to adc_data[8]
+set_location_assignment PIN_52 -to adc_data[7]
+set_location_assignment PIN_55 -to adc_data[6]
+set_location_assignment PIN_58 -to adc_data[5]
+set_location_assignment PIN_60 -to adc_data[4]
+set_location_assignment PIN_65 -to adc_data[3]
+set_location_assignment PIN_68 -to adc_data[2]
+set_location_assignment PIN_73 -to adc_data[1]
+set_location_assignment PIN_74 -to adc_data[0]
+set_location_assignment PIN_38 -to adc_oe
+set_location_assignment PIN_39 -to adc_shdn
+set_global_assignment -name VERILOG_FILE rtl/wave_capture_system_2.v
+set_global_assignment -name VERILOG_FILE rtl/wave_capture_system.v
+set_global_assignment -name VERILOG_FILE rtl/uart_tx_ctrl_2.v
+set_global_assignment -name VERILOG_FILE rtl/uart_tx_ctrl.v
+set_global_assignment -name VERILOG_FILE rtl/adc_capture_ctrl_2.v
+set_global_assignment -name VERILOG_FILE rtl/adc_capture_ctrl.v
+set_global_assignment -name VERILOG_FILE rtl/lora_ctrl.v
+set_global_assignment -name VERILOG_FILE rtl/TOP_NEW.v
+set_global_assignment -name VERILOG_FILE rtl/top_simple.v
+set_global_assignment -name VERILOG_FILE rtl/lora_ctrl_simple.v
+set_global_assignment -name VERILOG_FILE rtl/adc_uart_fifo.v
+set_global_assignment -name VERILOG_FILE rtl/multi_channel.v
+set_global_assignment -name SDC_FILE TOP_NEW.sdc
+set_global_assignment -name VERILOG_FILE mode_selector.v
+set_global_assignment -name VERILOG_FILE abs_moving_average.v
+set_global_assignment -name VERILOG_FILE envelope_detector_approx.v
+set_global_assignment -name VERILOG_FILE peak_latest.v
+set_global_assignment -name VERILOG_FILE envelope.v
+set_global_assignment -name VERILOG_FILE rtl/filter2.v
+set_global_assignment -name VERILOG_FILE rtl/uart_tx.v
+set_global_assignment -name VERILOG_FILE rtl/uart_send.v
+set_global_assignment -name VERILOG_FILE rtl/uart_rx.v
+set_global_assignment -name VERILOG_FILE rtl/top.v
+set_global_assignment -name VERILOG_FILE rtl/rx_dds.v
+set_global_assignment -name VERILOG_FILE rtl/peak_new.v
+set_global_assignment -name VERILOG_FILE rtl/low_power.v
+set_global_assignment -name VERILOG_FILE rtl/dds_ctrl.v
+set_global_assignment -name VERILOG_FILE rtl/clock_and_reset.v
+set_global_assignment -name QIP_FILE clock.qip
+set_global_assignment -name QIP_FILE ip/blk_mem_gen_0.qip
+set_global_assignment -name QIP_FILE ip/clk_wiz_0.qip
+set_global_assignment -name QIP_FILE ip/fifo_w8xd128.qip
+set_global_assignment -name SIGNALTAP_FILE rtl/stp1.stp
+set_global_assignment -name QIP_FILE blk_mem_gen_1.qip
+set_global_assignment -name QIP_FILE fir.qip
+set_global_assignment -name SIP_FILE fir.sip
+set_global_assignment -name QIP_FILE dcfifo_16x800to8x1600.qip
+set_global_assignment -name CDF_FILE output_files/Chain5.cdf
+set_global_assignment -name CDF_FILE output_files/Chain6.cdf
+set_global_assignment -name CDF_FILE output_files/Chain8.cdf
+set_global_assignment -name CDF_FILE output_files/Chain9.cdf
+set_global_assignment -name QIP_FILE dcfifo_8x800to8x800.qip
+set_global_assignment -name QIP_FILE dcfifo_8x800to8x800_2.qip
+set_location_assignment PIN_98 -to uart_rxd_1
+set_location_assignment PIN_87 -to uart_txd_2
+set_location_assignment PIN_99 -to uart_txd_1
+set_location_assignment PIN_86 -to uart_rxd_2
+set_location_assignment PIN_143 -to relay[4]
+set_location_assignment PIN_144 -to relay[3]
+set_location_assignment PIN_1 -to relay[2]
+set_location_assignment PIN_2 -to relay[1]
+set_location_assignment PIN_3 -to relay[0]
+set_global_assignment -name SLD_NODE_CREATOR_ID 110 -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_ENTITY_NAME sld_signaltap -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_clk -to adc_clk_p -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_trigger_in[0] -to "rx_dds:rx_dds_inst|done" -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[0] -to "rx_dds:rx_dds_inst|done" -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[1] -to "wave_capture_system:wave_capture_system_inst|adc_data[0]" -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[2] -to "wave_capture_system:wave_capture_system_inst|adc_data[10]" -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[3] -to "wave_capture_system:wave_capture_system_inst|adc_data[11]" -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[4] -to "wave_capture_system:wave_capture_system_inst|adc_data[1]" -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[5] -to "wave_capture_system:wave_capture_system_inst|adc_data[2]" -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[6] -to "wave_capture_system:wave_capture_system_inst|adc_data[3]" -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[7] -to "wave_capture_system:wave_capture_system_inst|adc_data[4]" -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[8] -to "wave_capture_system:wave_capture_system_inst|adc_data[5]" -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[9] -to "wave_capture_system:wave_capture_system_inst|adc_data[6]" -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[10] -to "wave_capture_system:wave_capture_system_inst|adc_data[7]" -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[11] -to "wave_capture_system:wave_capture_system_inst|adc_data[8]" -section_id auto_signaltap_0
+set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[12] -to "wave_capture_system:wave_capture_system_inst|adc_data[9]" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_RAM_BLOCK_TYPE=AUTO" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_DATA_BITS=13" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_TRIGGER_BITS=1" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_NODE_INFO=805334528" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_POWER_UP_TRIGGER=0" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_INVERSION_MASK=00000000000000000000000000000" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_INVERSION_MASK_LENGTH=29" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_STORAGE_QUALIFIER_INVERSION_MASK_LENGTH=0" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_SEGMENT_SIZE=4096" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_ATTRIBUTE_MEM_MODE=OFF" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_STATE_FLOW_USE_GENERATED=0" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_STATE_BITS=11" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_BUFFER_FULL_STOP=1" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_CURRENT_RESOURCE_WIDTH=1" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_NODE_CRC_LOWORD=1660" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_NODE_CRC_HIWORD=5523" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_TRIGGER_LEVEL=1" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_SAMPLE_DEPTH=4096" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_TRIGGER_IN_ENABLED=0" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_ADVANCED_TRIGGER_ENTITY=basic,1," -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_TRIGGER_LEVEL_PIPELINE=1" -section_id auto_signaltap_0
+set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_ENABLE_ADVANCED_TRIGGER=0" -section_id auto_signaltap_0
+set_location_assignment PIN_142 -to relay[5]
+set_location_assignment PIN_44 -to relay[6]
+set_location_assignment PIN_141 -to relay[11]
+set_location_assignment PIN_50 -to relay[7]
+set_location_assignment PIN_51 -to relay[8]
+set_location_assignment PIN_54 -to relay[9]
+set_location_assignment PIN_59 -to relay[10]
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name SLD_FILE db/stp1_auto_stripped.stp

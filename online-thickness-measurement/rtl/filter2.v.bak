@@ -1,0 +1,45 @@
+module filter2 (
+    input         clk,        
+    input         rst_n,      
+    input         enable,     
+    input  [11:0] data_in,    
+    output [11:0] data_out    
+);
+localparam WINDOW_SIZE = 4;  
+reg [11:0] shift_reg[WINDOW_SIZE-1:0];
+reg [13:0] accumulator;
+reg [2:0] count; // Track number of valid data points
+
+always @(posedge clk ) begin
+    if (rst_n) begin
+        shift_reg[0] <= 12'h0;
+        shift_reg[1] <= 12'h0;
+        shift_reg[2] <= 12'h0;
+        shift_reg[3] <= 12'h0;
+        count <= 0;
+    end else if (enable) begin
+        shift_reg[0] <= data_in;
+        shift_reg[1] <= shift_reg[0];
+        shift_reg[2] <= shift_reg[1];
+        shift_reg[3] <= shift_reg[2];
+        count <= (count < WINDOW_SIZE) ? count + 1 : WINDOW_SIZE;
+    end
+end
+
+always @(posedge clk ) begin
+    if (rst_n) begin
+        accumulator <= 14'h0;
+    end else if (enable) begin
+        if (count < WINDOW_SIZE) begin
+            accumulator <= accumulator + data_in;
+        end else begin
+            accumulator <= accumulator - shift_reg[3] + data_in;
+        end
+    end
+end
+
+// Adjust divisor based on valid data count
+wire [13:0] divisor = (count < WINDOW_SIZE) ? (count == 0 ? 14'd1 : count) : WINDOW_SIZE;
+assign data_out = (enable) ? (accumulator / divisor) : data_in;
+
+endmodule

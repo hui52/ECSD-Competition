@@ -1,0 +1,39 @@
+module FIR #(
+    parameter DATA_WIDTH = 12,
+    parameter LP_COEFF = 10
+)(
+    input clk,
+    input rst_n,
+    input [DATA_WIDTH-1:0] data_in,
+    input data_in_vld,
+    output reg [DATA_WIDTH-1:0] envelope_out
+);
+
+// 1. 移除直流偏移
+reg [DATA_WIDTH-1:0] dc_removed;
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) dc_removed <= 0;
+    else dc_removed <= data_in - (1 << (DATA_WIDTH-1));
+end
+
+// 2. 计算平方（使用单个乘法器）
+reg [2*DATA_WIDTH-1:0] squared;
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) squared <= 0;
+    else squared <= dc_removed * dc_removed;
+end
+
+// 3. 低通滤波（使用IIR）
+reg [2*DATA_WIDTH+LP_COEFF-1:0] filtered;
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        filtered <= 0;
+    end else if (data_in_vld) {
+        filtered <= filtered - (filtered >>> LP_COEFF) + squared;
+        
+        // 4. 开方近似（取高比特位）
+        envelope_out <= filtered[2*DATA_WIDTH+LP_COEFF-1 -: DATA_WIDTH];
+    end
+end
+
+endmodule

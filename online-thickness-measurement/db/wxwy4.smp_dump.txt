@@ -1,0 +1,75 @@
+
+State Machine - |TOP_NEW|rx_dds:rx_dds_inst|state
+Name state.FOOTER state.DATA4 state.DATA3 state.DATA2 state.DATA1 state.HEADER state.IDLE 
+state.IDLE 0 0 0 0 0 0 0 
+state.HEADER 0 0 0 0 0 1 1 
+state.DATA1 0 0 0 0 1 0 1 
+state.DATA2 0 0 0 1 0 0 1 
+state.DATA3 0 0 1 0 0 0 1 
+state.DATA4 0 1 0 0 0 0 1 
+state.FOOTER 1 0 0 0 0 0 1 
+
+State Machine - |TOP_NEW|rx_dds:rx_dds_inst|dds_ctrl:dds_ctrl_inst|flag
+Name flag.idle flag.start flag.delay 
+flag.idle 0 0 0 
+flag.delay 1 0 1 
+flag.start 1 1 0 
+
+State Machine - |TOP_NEW|rx_dds:rx_dds_inst|uart_rx:uart_rx_inst|rx_state
+Name rx_state.RX_PARITY rx_state.RX_DATA rx_state.RX_START rx_state.RX_IDLE rx_state.RX_STOP 
+rx_state.RX_IDLE 0 0 0 0 0 
+rx_state.RX_START 0 0 1 1 0 
+rx_state.RX_DATA 0 1 0 1 0 
+rx_state.RX_PARITY 1 0 0 1 0 
+rx_state.RX_STOP 0 0 0 1 1 
+
+State Machine - |TOP_NEW|wave_capture_system_2:wave_capture_system_inst_2|uart_tx_ctrl_2:u_uart_ctrl|state
+Name state.S_DATA state.S_START state.S_READ state.S_IDLE state.S_STOP 
+state.S_IDLE 0 0 0 0 0 
+state.S_READ 0 0 1 1 0 
+state.S_START 0 1 0 1 0 
+state.S_DATA 1 0 0 1 0 
+state.S_STOP 0 0 0 1 1 
+
+State Machine - |TOP_NEW|wave_capture_system_2:wave_capture_system_inst_2|adc_capture_ctrl_2:u_capture_ctrl|state
+Name state.S_IDLE state.S_CAPTURE state.S_WAIT_TRIG 
+state.S_IDLE 0 0 0 
+state.S_WAIT_TRIG 1 0 1 
+state.S_CAPTURE 1 1 0 
+
+State Machine - |TOP_NEW|wave_capture_system:wave_capture_system_inst|uart_tx_ctrl:u_uart_ctrl|state
+Name state.S_TLR_STOP state.S_TLR_DATA state.S_TLR_START state.S_WAIT_DATA state.S_STOP state.S_DATA state.S_START state.S_READ state.S_HDR_STOP state.S_HDR_DATA state.S_HDR_START state.S_IDLE 
+state.S_IDLE 0 0 0 0 0 0 0 0 0 0 0 0 
+state.S_HDR_START 0 0 0 0 0 0 0 0 0 0 1 1 
+state.S_HDR_DATA 0 0 0 0 0 0 0 0 0 1 0 1 
+state.S_HDR_STOP 0 0 0 0 0 0 0 0 1 0 0 1 
+state.S_READ 0 0 0 0 0 0 0 1 0 0 0 1 
+state.S_START 0 0 0 0 0 0 1 0 0 0 0 1 
+state.S_DATA 0 0 0 0 0 1 0 0 0 0 0 1 
+state.S_STOP 0 0 0 0 1 0 0 0 0 0 0 1 
+state.S_WAIT_DATA 0 0 0 1 0 0 0 0 0 0 0 1 
+state.S_TLR_START 0 0 1 0 0 0 0 0 0 0 0 1 
+state.S_TLR_DATA 0 1 0 0 0 0 0 0 0 0 0 1 
+state.S_TLR_STOP 1 0 0 0 0 0 0 0 0 0 0 1 
+
+State Machine - |TOP_NEW|wave_capture_system:wave_capture_system_inst|adc_capture_ctrl:u_capture_ctrl|state
+Name state.S_IDLE state.S_CAPTURE state.S_WAIT_TRIG 
+state.S_IDLE 0 0 0 
+state.S_WAIT_TRIG 1 0 1 
+state.S_CAPTURE 1 1 0 
+
+State Machine - |TOP_NEW|uart_rx:u_cmd_rx2|rx_state
+Name rx_state.RX_PARITY rx_state.RX_DATA rx_state.RX_START rx_state.RX_IDLE rx_state.RX_STOP 
+rx_state.RX_IDLE 0 0 0 0 0 
+rx_state.RX_START 0 0 1 1 0 
+rx_state.RX_DATA 0 1 0 1 0 
+rx_state.RX_PARITY 1 0 0 1 0 
+rx_state.RX_STOP 0 0 0 1 1 
+
+State Machine - |TOP_NEW|uart_rx:u_cmd_rx1|rx_state
+Name rx_state.RX_PARITY rx_state.RX_DATA rx_state.RX_START rx_state.RX_IDLE rx_state.RX_STOP 
+rx_state.RX_IDLE 0 0 0 0 0 
+rx_state.RX_START 0 0 1 1 0 
+rx_state.RX_DATA 0 1 0 1 0 
+rx_state.RX_PARITY 1 0 0 1 0 
+rx_state.RX_STOP 0 0 0 1 1 

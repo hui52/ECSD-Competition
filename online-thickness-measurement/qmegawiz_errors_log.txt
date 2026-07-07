@@ -1,0 +1,10 @@
+
+
+F:/Quartus/wxwy4.0_new/blk_mem_gen_1.vhd
+
+Oct 20 07PM:27:29>: Error in CNX file format.
+
+Error messages are listed in file
+F:/Quartus/wxwy4.0_new/blk_mem_gen_1.cnxerr.
+
+Can't create the custom megafunction variation file(s)

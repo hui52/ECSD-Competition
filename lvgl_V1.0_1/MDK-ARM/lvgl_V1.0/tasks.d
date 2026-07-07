@@ -1,0 +1,16 @@
+lvgl_v1.0\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/tasks.c
+lvgl_v1.0\tasks.o: D:\Keil5\ARM\ARMCC\Bin\..\include\stdlib.h
+lvgl_v1.0\tasks.o: D:\Keil5\ARM\ARMCC\Bin\..\include\string.h
+lvgl_v1.0\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
+lvgl_v1.0\tasks.o: D:\Keil5\ARM\ARMCC\Bin\..\include\stddef.h
+lvgl_v1.0\tasks.o: D:\Keil5\ARM\ARMCC\Bin\..\include\stdint.h
+lvgl_v1.0\tasks.o: ../Core/Inc/FreeRTOSConfig.h
+lvgl_v1.0\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
+lvgl_v1.0\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
+lvgl_v1.0\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
+lvgl_v1.0\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
+lvgl_v1.0\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+lvgl_v1.0\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h
+lvgl_v1.0\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h
+lvgl_v1.0\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/timers.h
+lvgl_v1.0\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/stack_macros.h

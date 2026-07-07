@@ -1,0 +1,5 @@
+Info (10281): Verilog HDL Declaration information at mode_selector.v(15): object "DATA_COUNT" differs only in case from object "data_count" in the same scope
+Warning (10268): Verilog HDL information at filter2.v(67): always construct contains both blocking and non-blocking assignments
+Info (10281): Verilog HDL Declaration information at uart_tx.v(15): object "tx_start" differs only in case from object "TX_START" in the same scope
+Info (10281): Verilog HDL Declaration information at uart_tx.v(14): object "tx_data" differs only in case from object "TX_DATA" in the same scope
+Info (10281): Verilog HDL Declaration information at uart_rx.v(17): object "rx_data" differs only in case from object "RX_DATA" in the same scope

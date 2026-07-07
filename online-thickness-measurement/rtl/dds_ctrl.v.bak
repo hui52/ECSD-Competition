@@ -1,0 +1,122 @@
+`timescale 1ns/1ps
+/*
+*@author:Roxy
+*@company:JNU
+*@date:2025.1.25
+*@function:参数化控制DDS输出
+*/
+module  dds_ctrl
+#(	
+	parameter CNT_delay = 'd25000000,      
+	parameter P_WORD = 14'd4096	  
+)
+(
+   input   	wire            	sys_clk     ,
+   input  	wire            	sys_rst_n   ,
+	input		wire		[2:0]		wave,
+	input		wire		[2:0]		cycle,
+	input		wire					ena,
+	input		wire		[31:0]	frequency,
+	
+	output	wire					dac_clk		,
+	output                  	done,
+   output  	wire    	[7:0]   	dac_data
+);
+
+assign		dac_clk = ~sys_clk;
+
+parameter delay = 3'b001;
+parameter start = 3'b010;
+parameter idle  = 3'b000;
+
+reg     	[31:0]  	fre_add ;
+reg     	[7:0]  	rom_addr_reg ;
+reg     	[7:0]  	rom_addr;
+reg		[31:0]	cnt;
+reg		[2:0]		flag;
+wire		[15:0]  	data;
+reg     	[11:0]  	rom_addr_temp;
+reg		[2:0]		T_num;
+
+reg				balance;
+reg				balance_1;
+reg				balance_2;
+assign	dac_data = (wave == 'd0 || wave == 'd4) ? (balance_2 || balance_1) ? 'h7f : data[7:0] : data[7:0];
+
+reg             avoid;
+reg     [9:0]   avoid_cnt;    
+assign  done = avoid;
+always@(posedge sys_clk)begin
+	balance_1 <= balance;
+	balance_2 <= balance_1;
+end
+
+always@(posedge sys_clk)begin
+    if(sys_rst_n)begin
+      flag  <=  'd0;
+		T_num <= 'd1;
+	end
+	else
+	begin
+		case(flag)
+			idle:
+			begin
+				fre_add <=  'd0;
+				rom_addr_reg   <=  'd0;
+				cnt <= 'd0;
+				rom_addr <= 'd0;
+				flag <= start;
+				balance <= 'd0;
+				avoid <= 'd0;
+				avoid_cnt <= 'd0;
+			end	
+			start:
+			begin	
+				if(1) begin
+				   avoid <= 'd1;
+				   avoid_cnt <= avoid_cnt + 'd1;
+					fre_add <=  fre_add + frequency;
+					rom_addr_reg    <=  fre_add[31:24] ; 
+					rom_addr    <=  rom_addr_reg;
+					rom_addr_temp <= rom_addr;
+					if(rom_addr < rom_addr_temp)begin
+						T_num <= T_num + 1;
+					end
+					else if(T_num == cycle + 1)begin
+						balance <= 'd1;
+						T_num <= 'd0;
+						rom_addr <= rom_addr;
+						flag <= delay;
+					end
+				end
+				else
+					flag <= idle;
+			end
+			delay:
+			begin
+			    avoid_cnt <= avoid_cnt + 'd1;
+			    if(avoid_cnt == 'd340)begin
+			         avoid_cnt <= 'd0;
+			         avoid <= 'd0;
+			    end
+				if(cnt == CNT_delay)begin
+					cnt <= 'd0;
+					flag <= idle;
+				end
+				else
+					cnt <= cnt + 'd1;
+			end
+			default:flag <= idle;
+		endcase
+	end
+end
+
+blk_mem_gen_0  blk_mem_gen_0_inst
+(
+    .address 	(rom_addr),
+    .clock 		(sys_clk),
+    .q		 	(data)
+);
+
+endmodule
+	
